@@ -1,0 +1,107 @@
+/* The popup is placed by the field that owns it (position: relative on the field). */
+.popup {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: calc(100% + var(--Spacing-1));
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  max-block-size: min(var(--Spacing-80), 60vh);
+  padding: var(--Spacing-1);
+  overflow-y: auto;
+  border: 1px solid var(--Border-Primary);
+  border-radius: var(--md);
+  background-color: var(--Surface-Primary);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--Color-black) 8%, transparent);
+  transform-origin: top center;
+  animation: suggestIn 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes suggestIn {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--Spacing-2) * -1)) scale(0.98);
+  }
+}
+
+.heading,
+.group {
+  padding: var(--Spacing-2) var(--Padding-M) var(--Spacing-1);
+  font-size: var(--size-xs);
+  line-height: var(--leading-1);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--Netural-500);
+}
+
+.heading {
+  margin: 0;
+}
+
+.group {
+  display: block;
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: var(--Gap-SM);
+  min-block-size: var(--Spacing-10);
+  padding: var(--Spacing-1) var(--Padding-M);
+  border-radius: var(--sm);
+  font-size: var(--size-sm);
+  color: var(--Text-Primary);
+  cursor: pointer;
+}
+
+.option[data-active],
+.option:hover {
+  background-color: var(--Surface-Teritary);
+}
+
+.option[data-active] {
+  box-shadow: inset 0 0 0 2px var(--Border-Brand);
+}
+
+.icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  inline-size: var(--Spacing-8);
+  block-size: var(--Spacing-8);
+  border-radius: var(--Radius-2_5);
+  background-color: var(--Brand-50);
+  color: var(--Icon-Brand);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+.label,
+.hint {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.hint {
+  font-size: var(--size-xs);
+  line-height: var(--leading-1);
+  color: var(--Netural-500);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .popup {
+    animation: none;
+  }
+}

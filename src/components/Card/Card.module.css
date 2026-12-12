@@ -1,0 +1,101 @@
+/*
+ * White section on the grey page. The soft lift is a one-pixel shadow; there is no shadow token yet,
+ * so it is built from --Color-black (see docs/redesign-token-changes.md).
+ */
+.card {
+  --card-shadow: 0 1px 2px color-mix(in srgb, var(--Color-black) 6%, transparent);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--Gap-XL);
+  min-inline-size: 0;
+  padding: var(--Padding-XXL);
+  border: 1px solid var(--Border-Secondary);
+  border-radius: var(--lg);
+  background-color: var(--Surface-Primary);
+  box-shadow: var(--card-shadow);
+}
+
+.card[data-padding='none'] {
+  padding: 0;
+  gap: 0;
+  overflow: hidden;
+}
+
+.card[data-padding='none'] > .head {
+  padding: var(--Padding-XXL) var(--Padding-XXL) var(--Gap-LG);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--Gap-LG);
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--Gap-xxs);
+  min-inline-size: 0;
+}
+
+.title {
+  margin: 0;
+  font-size: var(--size-lg);
+  line-height: var(--leading-4);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.01em;
+  color: var(--Text-Primary);
+  overflow-wrap: anywhere;
+}
+
+.subtitle {
+  margin: 0;
+  font-size: var(--size-xs);
+  line-height: var(--leading-1);
+  color: var(--Netural-500);
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--Gap-MD);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+.body {
+  min-inline-size: 0;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--Gap-LG);
+  padding-block-start: var(--Gap-LG);
+  border-block-start: 1px solid var(--Border-Secondary);
+}
+
+.card[data-padding='none'] > .footer {
+  padding: var(--Gap-LG) var(--Padding-XXL);
+}
+
+/* Phones: less padding, so the content keeps its width. */
+@media (max-width: 640px) {
+  .card {
+    padding: var(--Padding-XL);
+  }
+  .card[data-padding='none'] > .head {
+    padding: var(--Padding-XL) var(--Padding-XL) var(--Gap-MD);
+  }
+}
+
+[dir='rtl'] .title {
+  letter-spacing: normal;
+}

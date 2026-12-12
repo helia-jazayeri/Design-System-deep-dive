@@ -1,0 +1,142 @@
+/* White menu next to the grey page: logo block, small-caps label, items, then a footer card. */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  inline-size: 100%;
+  min-block-size: 100%;
+  background-color: var(--Surface-Primary);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  min-block-size: var(--Spacing-16);
+  padding-inline: var(--Padding-XXL);
+  border-block-end: 1px solid var(--Border-Secondary);
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--Gap-xs);
+  padding: var(--Padding-XXL) var(--Padding-XL) var(--Padding-XL);
+}
+
+.menuLabel {
+  margin: 0;
+  padding-inline: var(--Padding-L);
+  padding-block-end: var(--Spacing-1);
+  font-size: var(--size-xs);
+  line-height: var(--leading-1);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--Netural-500);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--Spacing-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.extra {
+  padding-block-start: var(--Spacing-4);
+}
+
+.footerItems {
+  margin-block-start: auto;
+}
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--Gap-MD);
+  padding: var(--Padding-XL);
+  border-block-start: 1px solid var(--Border-Secondary);
+}
+
+/*
+ * Items are 40px rows. The active one is a brand-tinted pill with brand-coloured text and icon,
+ * so the current page is readable without relying on weight alone.
+ */
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--Gap-MD);
+  inline-size: 100%;
+  min-block-size: var(--Spacing-10);
+  padding-inline: var(--Padding-L);
+  border: 0;
+  border-radius: var(--md);
+  background: transparent;
+  font: inherit;
+  font-size: var(--size-sm);
+  line-height: var(--leading-2);
+  color: var(--Text-Secondary);
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 120ms ease,
+    color 120ms ease;
+}
+
+.icon {
+  flex: none;
+  color: var(--Icon-Secondary);
+}
+
+.text {
+  flex: 1;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.item:hover:not([data-active]) {
+  background-color: var(--Surface-Teritary);
+  color: var(--Text-Primary);
+}
+
+.item[data-active] {
+  background-color: var(--Brand-50);
+  color: var(--Text-Brand);
+  font-weight: var(--weight-semibold);
+}
+.item[data-active] .icon {
+  color: var(--Icon-Brand);
+}
+
+.item:focus-visible {
+  outline: 2px solid var(--Border-Brand);
+  outline-offset: 1px;
+}
+
+.count {
+  flex: none;
+  font-size: var(--size-xs);
+  color: var(--Netural-500);
+  font-variant-numeric: tabular-nums;
+}
+
+.badge {
+  flex: none;
+  padding: 0 var(--Spacing-2);
+  border-radius: var(--Full);
+  background-color: var(--Brand-100);
+  color: var(--Text-Brand);
+  font-size: var(--size-xs);
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+}
+
+[dir='rtl'] .menuLabel {
+  letter-spacing: normal;
+  text-transform: none;
+}

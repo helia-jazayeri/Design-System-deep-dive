@@ -1,0 +1,60 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--Gap-xs);
+}
+
+.label {
+  font-size: var(--size-sm);
+  line-height: var(--leading-2);
+  font-weight: var(--weight-medium);
+  overflow-wrap: anywhere;
+}
+
+.optional {
+  font-weight: var(--weight-normal);
+  color: var(--Netural-500);
+}
+
+.textarea {
+  inline-size: 100%;
+  padding: var(--Padding-M) var(--Padding-L);
+  border: 1px solid var(--Border-Primary);
+  border-radius: var(--Radius-2_5);
+  background-color: var(--Surface-Primary);
+  font: inherit;
+  font-size: var(--size-sm);
+  line-height: var(--leading-2);
+  color: var(--Text-Primary);
+  text-align: start;
+  overflow-wrap: anywhere;
+  resize: vertical;
+}
+
+.textarea::placeholder {
+  color: var(--Netural-400);
+}
+
+.textarea:hover {
+  border-color: var(--Netural-400);
+}
+
+.textarea:focus-visible {
+  border-color: var(--Border-Brand);
+  outline: 1px solid var(--Border-Brand);
+}
+
+.helper {
+  margin: 0;
+  font-size: var(--size-xs);
+  line-height: var(--leading-1);
+  color: var(--Netural-500);
+  overflow-wrap: anywhere;
+}
+
+.field[data-invalid] .textarea {
+  border-color: var(--Text-error);
+}
+.field[data-invalid] .helper {
+  color: var(--Text-error);
+}

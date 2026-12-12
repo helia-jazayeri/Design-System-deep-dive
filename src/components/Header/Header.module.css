@@ -1,0 +1,65 @@
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--Gap-XL);
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--Gap-xs);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+.eyebrow {
+  font-size: var(--size-sm);
+  color: var(--Netural-500);
+  overflow-wrap: anywhere;
+}
+
+/* Figma title is 28px; no token, nearest is --size-3xl (30px). */
+.title {
+  margin: 0;
+  font-size: var(--size-3xl);
+  line-height: var(--leading-6);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.02em;
+  color: var(--Text-Primary);
+  overflow-wrap: anywhere;
+}
+
+.description {
+  margin: 0;
+  max-inline-size: calc(var(--Spacing-96) * 2);
+  color: var(--Text-Secondary);
+  overflow-wrap: anywhere;
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--Gap-MD);
+  min-inline-size: 0;
+}
+
+.search {
+  inline-size: var(--Spacing-60);
+}
+
+/* Wraps, so a row of buttons (Copy reminder, Edit, Copy link, ⋯) drops to a second line on a phone instead of leaving the screen. */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--Gap-SM);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+[dir='rtl'] .title {
+  letter-spacing: normal;
+}

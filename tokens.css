@@ -1,0 +1,511 @@
+/* ============================================ */
+/* Collection: 🌐 Global (290 variables) */
+/* ============================================ */
+:root {
+  --Color-amber-100: #fef3c7;
+  --Color-amber-200: #fde68a;
+  --Color-amber-300: #fcd34d;
+  --Color-amber-400: #fbbf24;
+  --Color-amber-50: #fffbeb;
+  --Color-amber-500: #f59e0b;
+  --Color-amber-600: #d97706;
+  --Color-amber-700: #b45309;
+  --Color-amber-800: #92400e;
+  --Color-amber-900: #78350f;
+  --Color-amber-950: #451a03;
+  --Color-black: #000000;
+  --Color-blue-100: #dbeafe;
+  --Color-blue-200: #bfdbfe;
+  --Color-blue-300: #93c5fd;
+  --Color-blue-400: #60a5fa;
+  --Color-blue-50: #eff6ff;
+  --Color-blue-500: #3b82f6;
+  --Color-blue-600: #2563eb;
+  --Color-blue-700: #1d4ed8;
+  --Color-blue-800: #1e40af;
+  --Color-blue-900: #1e3a8a;
+  --Color-blue-950: #172554;
+  --Color-cyan-100: #cffafe;
+  --Color-cyan-200: #a5f3fc;
+  --Color-cyan-300: #67e8f9;
+  --Color-cyan-400: #22d3ee;
+  --Color-cyan-50: #ecfeff;
+  --Color-cyan-500: #06b6d4;
+  --Color-cyan-600: #0891b2;
+  --Color-cyan-700: #0e7490;
+  --Color-cyan-800: #155e75;
+  --Color-cyan-900: #164e63;
+  --Color-cyan-950: #083344;
+  --Color-emerald-100: #d1fae5;
+  --Color-emerald-200: #a7f3d0;
+  --Color-emerald-300: #6ee7b7;
+  --Color-emerald-400: #34d399;
+  --Color-emerald-50: #ecfdf5;
+  --Color-emerald-500: #10b981;
+  --Color-emerald-600: #059669;
+  --Color-emerald-700: #047857;
+  --Color-emerald-800: #065f46;
+  --Color-emerald-900: #064e3b;
+  --Color-emerald-950: #022c22;
+  --Color-fuchsia-100: #fae8ff;
+  --Color-fuchsia-200: #f5d0fe;
+  --Color-fuchsia-300: #f0abfc;
+  --Color-fuchsia-400: #e879f9;
+  --Color-fuchsia-50: #fdf4ff;
+  --Color-fuchsia-500: #d946ef;
+  --Color-fuchsia-600: #c026d3;
+  --Color-fuchsia-700: #a21caf;
+  --Color-fuchsia-800: #86198f;
+  --Color-fuchsia-900: #701a75;
+  --Color-fuchsia-950: #4a044e;
+  --Color-gray-100: #f3f4f6;
+  --Color-gray-200: #e5e7eb;
+  --Color-gray-300: #d1d5db;
+  --Color-gray-400: #9ca3af;
+  --Color-gray-50: #f9fafb;
+  --Color-gray-500: #6b7280;
+  --Color-gray-600: #4b5563;
+  --Color-gray-700: #374151;
+  --Color-gray-800: #1f2937;
+  --Color-gray-900: #111827;
+  --Color-gray-950: #030712;
+  --Color-green-100: #dcfce7;
+  --Color-green-200: #bbf7d0;
+  --Color-green-300: #86efac;
+  --Color-green-400: #4ade80;
+  --Color-green-50: #f0fdf4;
+  --Color-green-500: #22c55e;
+  --Color-green-600: #16a34a;
+  --Color-green-700: #15803d;
+  --Color-green-800: #166534;
+  --Color-green-900: #14532d;
+  --Color-green-950: #052e16;
+  --Color-indigo-100: #e0e7ff;
+  --Color-indigo-200: #c7d2fe;
+  --Color-indigo-300: #a5b4fc;
+  --Color-indigo-400: #818cf8;
+  --Color-indigo-50: #eef2ff;
+  --Color-indigo-500: #6366f1;
+  --Color-indigo-600: #4f46e5;
+  --Color-indigo-700: #4338ca;
+  --Color-indigo-800: #3730a3;
+  --Color-indigo-900: #312e81;
+  --Color-indigo-950: #1e1b4b;
+  --Color-lime-100: #ecfccb;
+  --Color-lime-200: #d9f99d;
+  --Color-lime-300: #bef264;
+  --Color-lime-400: #a3e635;
+  --Color-lime-50: #f7fee7;
+  --Color-lime-500: #84cc16;
+  --Color-lime-600: #65a30d;
+  --Color-lime-700: #4d7c0f;
+  --Color-lime-800: #3f6212;
+  --Color-lime-900: #365314;
+  --Color-lime-950: #1a2e05;
+  --Color-neutral-100: #f5f5f5;
+  --Color-neutral-200: #e5e5e5;
+  --Color-neutral-300: #d4d4d4;
+  --Color-neutral-400: #a3a3a3;
+  --Color-neutral-50: #fafafa;
+  --Color-neutral-500: #737373;
+  --Color-neutral-600: #525252;
+  --Color-neutral-700: #404040;
+  --Color-neutral-800: #262626;
+  --Color-neutral-900: #171717;
+  --Color-neutral-950: #0a0a0a;
+  --Color-orange-100: #ffedd5;
+  --Color-orange-200: #fed7aa;
+  --Color-orange-300: #fdba74;
+  --Color-orange-400: #fb923c;
+  --Color-orange-50: #fff7ed;
+  --Color-orange-500: #f97316;
+  --Color-orange-600: #ea580c;
+  --Color-orange-700: #c2410c;
+  --Color-orange-800: #9a3412;
+  --Color-orange-900: #7c2d12;
+  --Color-orange-950: #431407;
+  --Color-pink-100: #fce7f3;
+  --Color-pink-200: #fbcfe8;
+  --Color-pink-300: #f9a8d4;
+  --Color-pink-400: #f472b6;
+  --Color-pink-50: #fdf2f8;
+  --Color-pink-500: #ec4899;
+  --Color-pink-600: #db2777;
+  --Color-pink-700: #be185d;
+  --Color-pink-800: #9d174d;
+  --Color-pink-900: #831843;
+  --Color-pink-950: #500724;
+  --Color-purple-100: #f3e8ff;
+  --Color-purple-200: #e9d5ff;
+  --Color-purple-300: #d8b4fe;
+  --Color-purple-400: #c084fc;
+  --Color-purple-50: #faf5ff;
+  --Color-purple-500: #a855f7;
+  --Color-purple-600: #9333ea;
+  --Color-purple-700: #7e22ce;
+  --Color-purple-800: #6b21a8;
+  --Color-purple-900: #581c87;
+  --Color-purple-950: #3b0764;
+  --Color-red-100: #fee2e2;
+  --Color-red-200: #fecaca;
+  --Color-red-300: #fca5a5;
+  --Color-red-400: #f87171;
+  --Color-red-50: #fef2f2;
+  --Color-red-500: #ef4444;
+  --Color-red-600: #dc2626;
+  --Color-red-700: #b91c1c;
+  --Color-red-800: #991b1b;
+  --Color-red-900: #7f1d1d;
+  --Color-red-950: #450a0a;
+  --Color-rose-100: #ffe4e6;
+  --Color-rose-200: #fecdd3;
+  --Color-rose-300: #fda4af;
+  --Color-rose-400: #fb7185;
+  --Color-rose-50: #fff1f2;
+  --Color-rose-500: #f43f5e;
+  --Color-rose-600: #e11d48;
+  --Color-rose-700: #be123c;
+  --Color-rose-800: #9f1239;
+  --Color-rose-900: #881337;
+  --Color-rose-950: #4c0519;
+  --Color-sky-100: #e0f2fe;
+  --Color-sky-200: #bae6fd;
+  --Color-sky-300: #7dd3fc;
+  --Color-sky-400: #38bdf8;
+  --Color-sky-50: #f0f9ff;
+  --Color-sky-500: #0ea5e9;
+  --Color-sky-600: #0284c7;
+  --Color-sky-700: #0369a1;
+  --Color-sky-800: #075985;
+  --Color-sky-900: #0c4a6e;
+  --Color-sky-950: #082f49;
+  --Color-slate-100: #f1f5f9;
+  --Color-slate-200: #e2e8f0;
+  --Color-slate-300: #cbd5e1;
+  --Color-slate-400: #94a3b8;
+  --Color-slate-50: #f8fafc;
+  --Color-slate-500: #64748b;
+  --Color-slate-600: #475569;
+  --Color-slate-700: #334155;
+  --Color-slate-800: #1e293b;
+  --Color-slate-900: #0f172a;
+  --Color-slate-950: #020617;
+  --Color-stone-100: #f5f5f4;
+  --Color-stone-200: #e7e5e4;
+  --Color-stone-300: #d6d3d1;
+  --Color-stone-400: #a8a29e;
+  --Color-stone-50: #fafaf9;
+  --Color-stone-500: #78716c;
+  --Color-stone-600: #57534e;
+  --Color-stone-700: #44403c;
+  --Color-stone-800: #292524;
+  --Color-stone-900: #1c1917;
+  --Color-stone-950: #0c0a09;
+  --Color-teal-100: #ccfbf1;
+  --Color-teal-200: #99f6e4;
+  --Color-teal-300: #5eead4;
+  --Color-teal-400: #2dd4bf;
+  --Color-teal-50: #f0fdfa;
+  --Color-teal-500: #14b8a6;
+  --Color-teal-600: #0d9488;
+  --Color-teal-700: #0f766e;
+  --Color-teal-800: #115e59;
+  --Color-teal-900: #134e4a;
+  --Color-teal-950: #042f2e;
+  --Color-violet-100: #ede9fe;
+  --Color-violet-200: #ddd6fe;
+  --Color-violet-300: #c4b5fd;
+  --Color-violet-400: #a78bfa;
+  --Color-violet-50: #f5f3ff;
+  --Color-violet-500: #8b5cf6;
+  --Color-violet-600: #7c3aed;
+  --Color-violet-700: #6d28d9;
+  --Color-violet-800: #5b21b6;
+  --Color-violet-900: #4c1d95;
+  --Color-violet-950: #2e1065;
+  --Color-white: #ffffff;
+  --Color-yellow-100: #fef9c3;
+  --Color-yellow-200: #fef08a;
+  --Color-yellow-300: #fde047;
+  --Color-yellow-400: #facc15;
+  --Color-yellow-50: #fefce8;
+  --Color-yellow-500: #eab308;
+  --Color-yellow-600: #ca8a04;
+  --Color-yellow-700: #a16207;
+  --Color-yellow-800: #854d0e;
+  --Color-yellow-900: #713f12;
+  --Color-yellow-950: #422006;
+  --Color-zinc-100: #f4f4f5;
+  --Color-zinc-200: #e4e4e7;
+  --Color-zinc-300: #d4d4d8;
+  --Color-zinc-400: #a1a1aa;
+  --Color-zinc-50: #fafafa;
+  --Color-zinc-500: #71717a;
+  --Color-zinc-600: #52525b;
+  --Color-zinc-700: #3f3f46;
+  --Color-zinc-800: #27272a;
+  --Color-zinc-900: #18181b;
+  --Color-zinc-950: #09090b;
+  --Radius-0: 0px;
+  --Radius-0_5: 2px;
+  --Radius-1_5: 6px;
+  --Radius-2_5: 10px;
+  --Radius-3: 12px;
+  --Radius-3_5: 14px;
+  --Radius-4: 16px;
+  --Radius-5: 20px;
+  --Radius-6: 24px;
+  --Radius-7: 28px;
+  --Radius-8: 32px;
+  --Radius-Full: 999px;
+  --Spacing-0: 0px;
+  --Spacing-0_5: 2px;
+  --Spacing-1: 4px;
+  --Spacing-10: 40px;
+  --Spacing-11: 44px;
+  --Spacing-12: 48px;
+  --Spacing-14: 56px;
+  --Spacing-16: 64px;
+  --Spacing-1_5: 6px;
+  --Spacing-2: 8px;
+  --Spacing-20: 80px;
+  --Spacing-24: 96px;
+  --Spacing-28: 112px;
+  --Spacing-2_5: 10px;
+  --Spacing-3: 12px;
+  --Spacing-32: 128px;
+  --Spacing-36: 144px;
+  --Spacing-3_5: 14px;
+  --Spacing-4: 16px;
+  --Spacing-40: 160px;
+  --Spacing-44: 176px;
+  --Spacing-48: 192px;
+  --Spacing-5: 20px;
+  --Spacing-52: 208px;
+  --Spacing-56: 224px;
+  --Spacing-6: 24px;
+  --Spacing-60: 240px;
+  --Spacing-64: 256px;
+  --Spacing-7: 28px;
+  --Spacing-72: 288px;
+  --Spacing-8: 32px;
+  --Spacing-80: 320px;
+  --Spacing-9: 36px;
+  --Spacing-96: 384px;
+}
+
+/* ============================================ */
+/* Collection: Netural (11 variables) */
+/* ============================================ */
+:root {
+  --Netural-100: var(--Color-neutral-100);
+  --Netural-200: var(--Color-neutral-200);
+  --Netural-300: var(--Color-neutral-300);
+  --Netural-400: var(--Color-neutral-400);
+  --Netural-50: var(--Color-neutral-50);
+  --Netural-500: var(--Color-neutral-500);
+  --Netural-600: var(--Color-neutral-600);
+  --Netural-700: var(--Color-neutral-700);
+  --Netural-800: var(--Color-neutral-800);
+  --Netural-900: var(--Color-neutral-900);
+  --Netural-950: var(--Color-neutral-950);
+}
+
+/* ============================================ */
+/* Collection: ☯Brand (11 variables) */
+/* ============================================ */
+:root {
+  --Brand-100: var(--Color-blue-100);
+  --Brand-200: var(--Color-blue-200);
+  --Brand-300: var(--Color-blue-300);
+  --Brand-400: var(--Color-blue-400);
+  --Brand-50: var(--Color-blue-50);
+  --Brand-500: var(--Color-blue-500);
+  --Brand-600: var(--Color-blue-600);
+  --Brand-700: var(--Color-blue-700);
+  --Brand-800: var(--Color-blue-800);
+  --Brand-900: var(--Color-blue-900);
+  --Brand-950: var(--Color-blue-950);
+}
+
+/* ============================================ */
+/* Collection: 💫 Semantic Colors (46 variables) */
+/* ============================================ */
+:root {
+  --Background-Brand: var(--Brand-800);
+  --Background-Primary: var(--Color-white);
+  --Background-Secondary: var(--Color-gray-100);
+  --Background-Teritary: var(--Color-neutral-200);
+  --Background-error: var(--Color-red-200);
+  --Background-info: var(--Color-yellow-200);
+  --Background-success: var(--Color-green-200);
+  --Background-warning: var(--Color-orange-200);
+  --Border-Brand: var(--Brand-800);
+  --Border-Primary: var(--Netural-300);
+  --Border-Secondary: var(--Netural-200);
+  --Border-error: var(--Color-red-100);
+  --Border-info: var(--Color-yellow-100);
+  --Border-success: var(--Color-green-100);
+  --Border-warning: var(--Color-orange-100);
+  --Button-Default: var(--Surface-Brand);
+  --Button-Disable: var(--Color-zinc-300);
+  --Button-Hover: var(--Brand-900);
+  --Button-Secondary: var(--Brand-400);
+  --Icon-Brand: var(--Brand-800);
+  --Icon-Disable: var(--Color-gray-200);
+  --Icon-Disable Brand: var(--Brand-300);
+  --Icon-Primary: var(--Color-black);
+  --Icon-Secondary: var(--Netural-700);
+  --Icon-error: var(--Color-red-700);
+  --Icon-info: var(--Color-yellow-700);
+  --Icon-inverse: var(--Color-white);
+  --Icon-success: var(--Color-green-700);
+  --Icon-warning: var(--Color-orange-700);
+  --Surface-Brand: var(--Brand-800);
+  --Surface-Primary: var(--Color-white);
+  --Surface-Secondary: var(--Color-gray-50);
+  --Surface-Teritary: var(--Color-neutral-100);
+  --Surface-error: var(--Color-red-300);
+  --Surface-info: var(--Color-yellow-300);
+  --Surface-success: var(--Color-green-300);
+  --Surface-warning: var(--Color-orange-300);
+  --Text-Brand: var(--Brand-800);
+  --Text-Disable: var(--Color-gray-200);
+  --Text-Primary: var(--Color-black);
+  --Text-Secondary: var(--Netural-700);
+  --Text-error: var(--Color-red-700);
+  --Text-info: var(--Color-yellow-700);
+  --Text-inverse: var(--Color-white);
+  --Text-success: var(--Color-green-700);
+  --Text-warning: var(--Color-orange-700);
+}
+
+/* ============================================ */
+/* Collection: 💨 Semantic Spacing (16 variables) */
+/* ============================================ */
+:root {
+  --Gap-LG: var(--Spacing-4);
+  --Gap-MD: var(--Spacing-3);
+  --Gap-SM: var(--Spacing-2_5);
+  --Gap-XL: var(--Spacing-6);
+  --Gap-xs: var(--Spacing-1_5);
+  --Gap-xxs: var(--Spacing-1);
+  --Gap-xxxs: var(--Spacing-0);
+  --Layout-section-gap: var(--Spacing-10);
+  --Padding-L: var(--Spacing-3);
+  --Padding-M: var(--Spacing-2_5);
+  --Padding-SM: var(--Spacing-2);
+  --Padding-XL: var(--Spacing-4);
+  --Padding-XXL: var(--Spacing-6);
+  --Padding-xs: var(--Spacing-1);
+  --Padding-xxs: var(--Spacing-0_5);
+  --Padding-xxxs: var(--Spacing-0);
+}
+
+/* ============================================ */
+/* Collection: 🍔 Type Global (54 variables) */
+/* ============================================ */
+:root {
+  --Family-mini: DanaVF;
+  --Family-mono: Roboto Mono;
+  --Family-sans: dana;
+  --Family-serif: Georgia;
+  --leading-1: 16px;
+  --leading-10: 60px;
+  --leading-11: 72px;
+  --leading-12: 96px;
+  --leading-13: 128px;
+  --leading-2: 20px;
+  --leading-3: 24px;
+  --leading-4: 28px;
+  --leading-5: 32px;
+  --leading-6: 36px;
+  --leading-7: 40px;
+  --leading-8: 48px;
+  --leading-9: 48px;
+  --size-2xl: 24px;
+  --size-3xl: 30px;
+  --size-4xl: 36px;
+  --size-5xl: 48px;
+  --size-6xl: 60px;
+  --size-7xl: 72px;
+  --size-8xl: 96px;
+  --size-9xl: 128px;
+  --size-base: 16px;
+  --size-lg: 18px;
+  --size-sm: 14px;
+  --size-xl: 20px;
+  --size-xs: 12px;
+  --tracking-normal: 0px;
+  --tracking-tight: -0.4000000059604645px;
+  --tracking-tighter: -0.800000011920929px;
+  --tracking-wide: 0.4000000059604645px;
+  --tracking-wider: 0.800000011920929px;
+  --tracking-wides: 1.600000023841858px;
+  --weight-black: 900;
+  --weight-black T: 900;
+  --weight-bold: 700;
+  --weight-bold T: 700;
+  --weight-extrabold: 800;
+  --weight-extrabold T: 800;
+  --weight-extralight: 200;
+  --weight-extralight T: 200;
+  --weight-light: 300;
+  --weight-light T: 300;
+  --weight-medium: 500;
+  --weight-medium T: 500;
+  --weight-normal: 400;
+  --weight-normal T: 400;
+  --weight-semibold: 600;
+  --weight-semibold T: 600;
+  --weight-thin: 100;
+  --weight-thin T: 100;
+}
+
+/* ============================================ */
+/* Collection: 🅰font size (2 variables) */
+/* ============================================ */
+:root {
+  --font: DanaFaNum;
+  --semibold: demo;
+}
+
+/* ============================================ */
+/* Collection: ⚜ Semantic Radius (7 variables) */
+/* ============================================ */
+:root {
+  --Full: var(--Radius-Full);
+  --lg: var(--Radius-4);
+  --md: var(--Radius-3);
+  --none: var(--Radius-0);
+  --sm: var(--Radius-1_5);
+  --xl: var(--Radius-5);
+  --xs: var(--Radius-0_5);
+}
+
+/* ============================================ */
+/* Collection: 🌠 Semantic Typography (6 variables) */
+/* ============================================ */
+:root {
+  --Fontname: var(--Family-sans);
+  --Fontname 2: var(--Family-sans);
+  --Fontname 3: var(--Family-mini);
+  --Label-MD-fontsize: var(--size-base);
+  --Label-MD-linehight: var(--leading-2);
+  --Label-MD-weight: var(--weight-medium);
+}
+
+/* ============================================ */
+/* Collection: 🍎 Component Token (9 variables) */
+/* ============================================ */
+:root {
+  --Button-Radius: var(--md);
+  --Button-filled-Secondary-Text: var(--Text-Primary);
+  --Button-filled-Secondary-background: var(--Surface-Teritary);
+  --Button-filled-primary-Text: var(--Text-inverse);
+  --Button-filled-primary-background: var(--Surface-Brand);
+  --Button-outlined-Secondary-Text: var(--Text-Primary);
+  --Button-outlined-Secondary-border: var(--Border-Primary);
+  --Button-outlined-primary-Text: var(--Text-Brand);
+  --Button-outlined-primary-border: var(--Border-Brand);
+}

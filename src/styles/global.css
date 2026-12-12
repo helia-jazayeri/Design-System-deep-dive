@@ -1,0 +1,54 @@
+@import '../tokens/tokens.css';
+@import './fonts.css';
+@import './theme-dark.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Keep room for the scrollbar on every page, so short pages do not jump sideways when it disappears. */
+html {
+  scrollbar-gutter: stable;
+}
+
+body {
+  margin: 0;
+  background: var(--Background-Secondary);
+  color: var(--Text-Primary);
+  /*
+   * The design uses Inter. 'Inter' and 'Geist' are listed after the token so the right font applies
+   * while the token still names the old family. Inter files are not in src/styles/fonts yet.
+   */
+  /* Inter comes first: --Family-sans still says "dana" until Figma is updated, and Dana's Latin
+     letters render badly at small semibold sizes ("Failed" read as "Falled" on a selected tab). */
+  font-family: 'Inter', var(--Family-sans), 'Geist', system-ui, sans-serif;
+  font-size: var(--size-sm);
+  line-height: var(--leading-2);
+  -webkit-font-smoothing: antialiased;
+}
+
+/*
+ * Persian: Dana for everything, so letters, digits and the Latin bits mixed in ($, USD, Paylo) share one voice.
+ * English keeps Inter above, which reads better at small semibold sizes. IDs and URLs keep Geist Mono (--Family-mono).
+ */
+:root[lang='fa'] body {
+  font-family: 'Dana', var(--Family-sans), 'Inter', 'Geist', system-ui, sans-serif;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: var(--Text-Brand);
+}
+
+:focus-visible {
+  outline-color: var(--Border-Brand);
+}

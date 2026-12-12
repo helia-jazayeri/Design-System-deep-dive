@@ -1,0 +1,111 @@
+.dialog {
+  inline-size: min(100% - var(--Spacing-8), var(--Spacing-96) + var(--Spacing-9));
+  padding: 0;
+  border: 1px solid var(--Border-Secondary);
+  border-radius: var(--lg);
+  background-color: var(--Surface-Primary);
+  color: var(--Text-Primary);
+  max-inline-size: 100%;
+  box-shadow: 0 16px 48px color-mix(in srgb, var(--Color-black) 16%, transparent);
+  opacity: 0;
+  transform: translateY(var(--Spacing-3)) scale(0.97);
+  /* `overlay` and `display` are transitioned too, so the dialog stays on screen while it fades out. */
+  transition:
+    opacity 180ms ease,
+    transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    overlay 200ms allow-discrete,
+    display 200ms allow-discrete;
+}
+
+.dialog[open] {
+  opacity: 1;
+  transform: none;
+}
+
+@starting-style {
+  .dialog[open] {
+    opacity: 0;
+    transform: translateY(var(--Spacing-3)) scale(0.97);
+  }
+}
+
+/* No overlay token exists yet; the darkest neutral at low opacity stands in. */
+.dialog::backdrop {
+  background-color: var(--Netural-950);
+  opacity: 0;
+  transition:
+    opacity 200ms ease,
+    overlay 200ms allow-discrete,
+    display 200ms allow-discrete;
+}
+
+.dialog[open]::backdrop {
+  opacity: 0.24;
+}
+
+@starting-style {
+  .dialog[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--Gap-SM);
+  padding: var(--Padding-XXL);
+  min-inline-size: 0;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--Gap-LG);
+}
+
+/* The close button stays on the physical right, also in right-to-left pages. */
+:global([dir='rtl']) .header {
+  flex-direction: row-reverse;
+}
+
+.title {
+  margin: 0;
+  font-size: var(--size-lg);
+  line-height: var(--leading-4);
+  font-weight: var(--weight-medium);
+  overflow-wrap: anywhere;
+}
+
+.description {
+  margin: 0;
+  color: var(--Text-Secondary);
+  overflow-wrap: anywhere;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--Gap-MD);
+  min-inline-size: 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--Gap-SM);
+  padding-block-start: var(--Spacing-4);
+}
+
+/* Dark theme: a 24% backdrop does not dim a dark page enough to lift the panel. */
+:global(:root[data-theme='dark']) .dialog[open]::backdrop {
+  opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dialog,
+  .dialog::backdrop {
+    transition: none;
+  }
+}

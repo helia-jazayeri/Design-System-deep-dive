@@ -1,0 +1,99 @@
+/* Segmented tabs: a bordered strip where the selected tab is tinted with the brand colour. */
+.tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--Spacing-0_5);
+  padding: var(--Spacing-0_5);
+  border: 1px solid var(--Border-Secondary);
+  border-radius: var(--md);
+  background-color: var(--Surface-Primary);
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--Gap-xs);
+  block-size: var(--Spacing-9);
+  padding-inline: var(--Padding-XL);
+  border: 0;
+  max-inline-size: var(--Spacing-72);
+  border-radius: var(--Radius-2_5);
+  background: transparent;
+  white-space: nowrap;
+  font: inherit;
+  font-size: var(--size-sm);
+  color: var(--Text-Secondary);
+  cursor: pointer;
+  transition:
+    color 120ms ease,
+    background-color 120ms ease;
+}
+
+.tab:hover:not([aria-selected='true']) {
+  background-color: var(--Surface-Teritary);
+  color: var(--Text-Primary);
+}
+
+.tab[aria-selected='true'] {
+  background-color: var(--Brand-50);
+  color: var(--Text-Brand);
+  font-weight: var(--weight-semibold);
+}
+
+.tab:focus-visible {
+  outline: 2px solid var(--Border-Brand);
+  outline-offset: var(--Spacing-0_5);
+}
+
+.dot {
+  flex: none;
+  inline-size: var(--Spacing-2);
+  block-size: var(--Spacing-2);
+  border-radius: var(--Full);
+  background-color: var(--Netural-400);
+}
+.dot[data-tone='brand'] {
+  background-color: var(--Brand-600);
+}
+.dot[data-tone='success'] {
+  background-color: var(--Color-emerald-500);
+}
+.dot[data-tone='warning'] {
+  background-color: var(--Color-amber-500);
+}
+.dot[data-tone='error'] {
+  background-color: var(--Icon-error);
+}
+
+.label {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.count {
+  flex: none;
+  font-size: var(--size-xs);
+  font-weight: var(--weight-normal);
+  color: var(--Netural-500);
+  font-variant-numeric: tabular-nums;
+}
+
+.tab[aria-selected='true'] .count {
+  color: var(--Text-Brand);
+}
+
+/* Phones: the strip scrolls sideways instead of wrapping into rows. */
+@media (max-width: 640px) {
+  .tabs {
+    display: flex;
+    flex-wrap: nowrap;
+    max-inline-size: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tab {
+    flex: none;
+    white-space: nowrap;
+  }
+}

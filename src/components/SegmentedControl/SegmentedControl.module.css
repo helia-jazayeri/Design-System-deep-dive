@@ -1,0 +1,74 @@
+/* Same bordered strip as Tabs, for switching a view (Daily / Weekly / Monthly, phone / desktop). */
+.group {
+  display: inline-flex;
+  gap: var(--Spacing-0_5);
+  padding: var(--Spacing-0_5);
+  border: 1px solid var(--Border-Secondary);
+  border-radius: var(--md);
+  background-color: var(--Surface-Primary);
+}
+
+.option {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--Gap-xs);
+  min-block-size: var(--Spacing-8);
+  padding-inline: var(--Padding-XL);
+  border: 0;
+  border-radius: var(--Radius-2_5);
+  background: transparent;
+  font: inherit;
+  font-size: var(--size-sm);
+  max-inline-size: var(--Spacing-72);
+  white-space: nowrap;
+  color: var(--Text-Secondary);
+  cursor: pointer;
+  transition:
+    color 120ms ease,
+    background-color 120ms ease;
+}
+
+.label {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.option[data-icon-only] {
+  inline-size: var(--Spacing-8);
+  padding: 0;
+}
+
+.option:hover:not([aria-pressed='true']) {
+  background-color: var(--Surface-Teritary);
+  color: var(--Text-Primary);
+}
+
+.option[aria-pressed='true'] {
+  background-color: var(--Brand-50);
+  color: var(--Text-Brand);
+  font-weight: var(--weight-semibold);
+}
+
+.option:focus-visible {
+  outline: 2px solid var(--Border-Brand);
+  outline-offset: var(--Spacing-0_5);
+}
+
+/* Phones: the strip fills its row and the options share it, so labels never wrap. */
+@media (max-width: 640px) {
+  .group {
+    display: flex;
+    inline-size: 100%;
+    min-inline-size: 0;
+  }
+  .option {
+    flex: 1;
+    min-inline-size: 0;
+    padding-inline: var(--Padding-M);
+  }
+  .option[data-icon-only] {
+    flex: none;
+  }
+}

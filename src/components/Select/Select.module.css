@@ -1,0 +1,144 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--Gap-xs);
+}
+
+.label {
+  font-size: var(--size-sm);
+  line-height: var(--leading-2);
+  font-weight: var(--weight-medium);
+  overflow-wrap: anywhere;
+}
+
+.control {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.select {
+  inline-size: 100%;
+  min-block-size: var(--Spacing-10);
+  min-inline-size: 0;
+  padding-inline: var(--Padding-L) var(--Spacing-9);
+  text-overflow: ellipsis;
+  border: 1px solid var(--Border-Primary);
+  border-radius: var(--Radius-2_5);
+  background-color: var(--Surface-Primary);
+  font: inherit;
+  font-size: var(--size-sm);
+  color: var(--Text-Primary);
+  appearance: none;
+  cursor: pointer;
+}
+
+.select:hover {
+  border-color: var(--Netural-400);
+}
+
+.select:focus-visible {
+  border-color: var(--Border-Brand);
+  outline: 1px solid var(--Border-Brand);
+}
+
+.chevron {
+  position: absolute;
+  inset-inline-end: var(--Spacing-3);
+  color: var(--Netural-500);
+  pointer-events: none;
+}
+
+.helper {
+  margin: 0;
+  font-size: var(--size-xs);
+  line-height: var(--leading-1);
+  color: var(--Netural-500);
+  overflow-wrap: anywhere;
+}
+
+/*
+ * Browsers that can restyle the native list (Chrome 135+): the list opens as a soft, rounded popup that drops
+ * in and fades, like the other menus. It is still a real <select>, so keyboard, forms and screen readers are
+ * unchanged. Elsewhere the system list opens as before.
+ */
+@supports (appearance: base-select) {
+  .select,
+  .select::picker(select) {
+    appearance: base-select;
+  }
+
+  .select {
+    display: flex;
+    align-items: center;
+  }
+
+  /* The chevron is drawn by the component, so the built-in one goes. */
+  .select::picker-icon {
+    display: none;
+  }
+
+  .select::picker(select) {
+    margin-block: var(--Spacing-1);
+    padding: var(--Spacing-1);
+    border: 1px solid var(--Border-Primary);
+    border-radius: var(--md);
+    background-color: var(--Surface-Primary);
+    color: var(--Text-Primary);
+    box-shadow: 0 8px 24px color-mix(in srgb, var(--Color-black) 8%, transparent);
+    opacity: 0;
+    transform: translateY(calc(var(--Spacing-2) * -1)) scale(0.97);
+    transform-origin: top center;
+    transition:
+      opacity 160ms ease,
+      transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      overlay 180ms allow-discrete,
+      display 180ms allow-discrete;
+  }
+
+  .select:open::picker(select) {
+    opacity: 1;
+    transform: none;
+  }
+
+  @starting-style {
+    .select:open::picker(select) {
+      opacity: 0;
+      transform: translateY(calc(var(--Spacing-2) * -1)) scale(0.97);
+    }
+  }
+
+  .select option {
+    display: flex;
+    align-items: center;
+    gap: var(--Gap-SM);
+    min-block-size: var(--Spacing-9);
+    padding-inline: var(--Padding-M);
+    border-radius: var(--sm);
+    font-size: var(--size-sm);
+    cursor: pointer;
+  }
+
+  .select option:hover,
+  .select option:focus-visible {
+    background-color: var(--Surface-Teritary);
+    outline: 0;
+  }
+
+  .select option:checked {
+    background-color: var(--Brand-50);
+    color: var(--Text-Brand);
+    font-weight: var(--weight-semibold);
+  }
+
+  .select option::checkmark {
+    order: 1;
+    margin-inline-start: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .select::picker(select) {
+    transition: none;
+  }
+}

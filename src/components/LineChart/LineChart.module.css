@@ -1,0 +1,149 @@
+.root {
+  position: relative;
+  inline-size: 100%;
+  min-inline-size: 0;
+  border-radius: var(--sm);
+}
+
+.root:focus-visible {
+  outline: 2px solid var(--Border-Brand);
+  outline-offset: var(--Spacing-1);
+}
+
+.svg {
+  display: block;
+  max-inline-size: 100%;
+  overflow: visible;
+}
+
+.grid {
+  stroke: var(--Border-Secondary);
+  stroke-width: 1;
+}
+
+.baseline {
+  stroke: var(--Border-Primary);
+  stroke-width: 1;
+}
+
+.tick {
+  fill: var(--Netural-500);
+  font-size: var(--size-xs);
+}
+
+.tickStrong {
+  fill: var(--Text-Brand);
+  font-weight: var(--weight-medium);
+}
+
+.areaStopTop {
+  stop-color: var(--Surface-Brand);
+  stop-opacity: 0.14;
+}
+.areaStopBottom {
+  stop-color: var(--Surface-Brand);
+  stop-opacity: 0;
+}
+
+.primary {
+  fill: none;
+  stroke: var(--Surface-Brand);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.compare {
+  fill: none;
+  stroke: var(--Netural-400);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+  stroke-linecap: round;
+}
+
+.guide {
+  stroke: var(--Brand-200);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+
+.dot {
+  fill: var(--Surface-Brand);
+  stroke: var(--Surface-Primary);
+  stroke-width: 2;
+}
+
+.endDot {
+  fill: var(--Surface-Primary);
+  stroke: var(--Surface-Brand);
+  stroke-width: 2;
+}
+
+.tooltip,
+.callout {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: var(--Spacing-0_5);
+  padding: var(--Padding-SM) var(--Padding-L);
+  border-radius: var(--Radius-2_5);
+  background-color: var(--Netural-900);
+  color: var(--Text-inverse);
+  font-size: var(--size-xs);
+  line-height: var(--leading-1);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.tooltip {
+  transform: translateX(-50%);
+}
+
+.tooltipTitle {
+  font-weight: var(--weight-medium);
+  padding-block-end: var(--Spacing-1);
+}
+
+.tooltipRow {
+  display: flex;
+  align-items: center;
+  gap: var(--Gap-xs);
+}
+
+.tooltipValue {
+  margin-inline-start: auto;
+  padding-inline-start: var(--Spacing-4);
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+}
+
+.tooltipNote,
+.calloutNote {
+  color: var(--Color-neutral-300);
+}
+
+.keyPrimary,
+.keyCompare {
+  display: block;
+  inline-size: var(--Spacing-3);
+  block-size: 0;
+  border-block-start: 2px solid var(--Brand-300);
+}
+.keyCompare {
+  border-block-start: 1.5px dashed var(--Netural-400);
+}
+
+.calloutValue {
+  font-size: var(--size-sm);
+  line-height: var(--leading-2);
+  font-weight: var(--weight-medium);
+}
+
+.live {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

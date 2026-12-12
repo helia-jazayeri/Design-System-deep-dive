@@ -1,0 +1,79 @@
+.root {
+  --switch-width: 30px;
+  --switch-height: 18px;
+  --switch-thumb: 14px;
+
+  display: inline-flex;
+  align-items: center;
+  max-inline-size: 100%;
+  gap: var(--Gap-SM);
+  cursor: pointer;
+}
+
+.input {
+  position: absolute;
+  opacity: 0;
+  inline-size: 0;
+  block-size: 0;
+}
+
+/* Off = thumb at the start of the track, on = thumb at the end (the thumb slides the other way in right-to-left pages). */
+.track {
+  position: relative;
+  flex-shrink: 0;
+  inline-size: var(--switch-width);
+  block-size: var(--switch-height);
+  border-radius: var(--Full);
+  background-color: var(--Color-gray-200);
+  transition: background-color 120ms ease;
+}
+
+.thumb {
+  position: absolute;
+  inset-block-start: var(--Spacing-0_5);
+  inset-inline-start: var(--Spacing-0_5);
+  inline-size: var(--switch-thumb);
+  block-size: var(--switch-thumb);
+  border-radius: var(--Full);
+  background-color: var(--Surface-Primary);
+  transition: transform 120ms ease;
+}
+
+.input:checked + .track {
+  background-color: var(--Surface-Brand);
+}
+.input:checked + .track .thumb {
+  transform: translateX(calc(var(--switch-width) - var(--switch-thumb) - var(--Spacing-0_5) * 2));
+}
+[dir='rtl'] .input:checked + .track .thumb {
+  transform: translateX(calc((var(--switch-width) - var(--switch-thumb) - var(--Spacing-0_5) * 2) * -1));
+}
+
+/* Focus ring (Figma "Stroke") */
+.input:focus-visible + .track {
+  outline: 2px solid var(--Border-Brand);
+  outline-offset: 1px;
+}
+
+.label {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  font-size: var(--Label-MD-fontsize);
+  line-height: var(--Label-MD-linehight);
+  font-weight: var(--Label-MD-weight);
+  color: var(--Text-Primary);
+}
+
+/* Disabled */
+.input:disabled + .track {
+  background-color: var(--Surface-Secondary);
+}
+.input:disabled:checked + .track {
+  background-color: var(--Brand-300);
+}
+.input:disabled ~ .label {
+  color: var(--Text-Disable);
+}
+.root:has(.input:disabled) {
+  cursor: not-allowed;
+}

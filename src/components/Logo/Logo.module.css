@@ -1,0 +1,24 @@
+.logo {
+  display: block;
+  flex: none;
+}
+
+.from {
+  stop-color: var(--Brand-800);
+}
+
+.to {
+  stop-color: var(--Brand-500);
+}
+
+.bubble {
+  fill: var(--Color-white);
+}
+
+.check {
+  fill: none;
+  stroke: var(--Brand-800);
+  stroke-width: 3.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

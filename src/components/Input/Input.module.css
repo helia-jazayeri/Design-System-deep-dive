@@ -1,0 +1,106 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--Gap-xs);
+  inline-size: 100%;
+}
+
+.label {
+  font-size: var(--size-sm);
+  line-height: var(--leading-2);
+  font-weight: var(--weight-medium);
+  color: var(--Text-Primary);
+  overflow-wrap: anywhere;
+}
+
+/* Required mark (amber). No semantic token exists for it yet. */
+.required {
+  color: var(--Color-amber-500);
+}
+
+.optional {
+  font-weight: var(--weight-normal);
+  color: var(--Netural-500);
+}
+
+/* Figma radius is 8px; no token, nearest primitive is --Radius-2_5 (10px). */
+.control {
+  display: flex;
+  align-items: center;
+  gap: var(--Gap-SM);
+  min-block-size: var(--Spacing-10);
+  padding-inline: var(--Padding-L);
+  background-color: var(--Surface-Primary);
+  border: 1px solid var(--Border-Primary);
+  border-radius: var(--Radius-2_5);
+  transition: border-color 120ms ease;
+}
+
+.control:hover {
+  border-color: var(--Netural-400);
+}
+
+.control:focus-within {
+  border-color: var(--Border-Brand);
+  outline: 1px solid var(--Border-Brand);
+}
+
+.input {
+  flex: 1;
+  min-inline-size: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font: inherit;
+  font-size: var(--size-sm);
+  line-height: var(--leading-2);
+  color: var(--Text-Primary);
+  /* In an email, phone, URL or number field (dir="ltr") the text starts at the left edge in both languages. */
+  text-align: start;
+}
+
+.input::placeholder {
+  color: var(--Netural-400);
+}
+
+.affix {
+  flex: none;
+  color: var(--Netural-500);
+  font-size: var(--size-sm);
+  white-space: nowrap;
+}
+
+.icon {
+  flex: none;
+  color: var(--Icon-Secondary);
+}
+
+.helper {
+  display: flex;
+  align-items: center;
+  gap: var(--Gap-xs);
+  margin: 0;
+  font-size: var(--size-xs);
+  line-height: var(--leading-1);
+  color: var(--Netural-500);
+  overflow-wrap: anywhere;
+}
+
+.field[data-invalid] .control {
+  border-color: var(--Text-error);
+}
+.field[data-invalid] .helper {
+  color: var(--Text-error);
+}
+
+.field[data-disabled] .control {
+  background-color: var(--Surface-Secondary);
+}
+.field[data-disabled] .input,
+.field[data-disabled] .input::placeholder {
+  color: var(--Text-Disable);
+}
+.field[data-disabled] .icon {
+  color: var(--Icon-Disable);
+}

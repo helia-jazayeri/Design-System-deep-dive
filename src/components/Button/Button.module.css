@@ -1,0 +1,166 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--Gap-xs);
+  padding-inline: var(--Padding-XL);
+  border: 1px solid transparent;
+  border-radius: var(--Button-Radius);
+  font: inherit;
+  font-size: var(--size-sm);
+  line-height: var(--leading-2);
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease,
+    color 120ms ease;
+}
+
+/* Sizes: sm 32 · md 40 · lg 48 */
+.button[data-size='sm'] {
+  min-block-size: var(--Spacing-8);
+  padding-inline: var(--Padding-L);
+}
+.button[data-size='md'] {
+  min-block-size: var(--Spacing-10);
+}
+.button[data-size='lg'] {
+  min-block-size: var(--Spacing-12);
+  padding-inline: var(--Padding-XXL);
+  font-size: var(--size-base);
+}
+
+.fullWidth {
+  display: flex;
+  inline-size: 100%;
+}
+
+/* filled + primary */
+.button[data-variant='filled'][data-color='primary'] {
+  background-color: var(--Button-filled-primary-background);
+  color: var(--Button-filled-primary-Text);
+}
+.button[data-variant='filled'][data-color='primary']:hover:not(:disabled) {
+  background-color: var(--Button-Hover);
+}
+
+/* filled + secondary */
+.button[data-variant='filled'][data-color='secondary'] {
+  background-color: var(--Button-filled-Secondary-background);
+  color: var(--Button-filled-Secondary-Text);
+}
+.button[data-variant='filled'][data-color='secondary']:hover:not(:disabled) {
+  background-color: var(--Netural-200);
+}
+
+/* outlined + primary */
+.button[data-variant='outlined'][data-color='primary'] {
+  background-color: var(--Surface-Primary);
+  border-color: var(--Button-outlined-primary-border);
+  color: var(--Button-outlined-primary-Text);
+}
+.button[data-variant='outlined'][data-color='primary']:hover:not(:disabled) {
+  background-color: var(--Brand-50);
+}
+
+/* outlined + secondary: the quiet default for row actions such as Remind */
+.button[data-variant='outlined'][data-color='secondary'] {
+  background-color: var(--Surface-Primary);
+  border-color: var(--Border-Secondary);
+  color: var(--Button-outlined-Secondary-Text);
+}
+.button[data-variant='outlined'][data-color='secondary']:hover:not(:disabled) {
+  background-color: var(--Surface-Teritary);
+}
+
+/* ghost: no fill until hover, for icon actions inside rows */
+.button[data-variant='ghost'] {
+  background-color: transparent;
+  color: var(--Text-Secondary);
+}
+.button[data-variant='ghost'][data-color='primary'] {
+  color: var(--Text-Brand);
+}
+.button[data-variant='ghost']:hover:not(:disabled) {
+  background-color: var(--Surface-Teritary);
+  color: var(--Text-Primary);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--Border-Brand);
+  outline-offset: var(--Spacing-0_5);
+}
+
+/* Disabled. The two attribute selectors out-rank the variant rules above. */
+.button[data-variant][data-color]:disabled {
+  cursor: not-allowed;
+  background-color: var(--Button-Disable);
+  border-color: transparent;
+  color: var(--Text-Disable);
+}
+.button[data-variant='outlined'][data-color]:disabled,
+.button[data-variant='ghost'][data-color]:disabled {
+  background-color: transparent;
+  border-color: var(--Border-Secondary);
+}
+
+/* FAB */
+.button[data-shape='fab'] {
+  inline-size: var(--Spacing-12);
+  block-size: var(--Spacing-12);
+  min-block-size: 0;
+  padding: 0;
+  border-radius: var(--Full);
+}
+
+/* Icon-only square */
+.button[data-shape='icon'] {
+  inline-size: var(--Spacing-10);
+  padding: 0;
+  border-radius: var(--Radius-2_5);
+}
+.button[data-shape='icon'][data-size='sm'] {
+  inline-size: var(--Spacing-8);
+  border-radius: var(--sm);
+}
+.button[data-shape='icon'][data-size='lg'] {
+  inline-size: var(--Spacing-12);
+}
+
+/*
+ * Icon jiggle on hover: a short, small wobble. Only the individual `rotate` property is animated, so the mirrored
+ * icons of right-to-left pages (which use `transform`) keep their flip. A CopyButton wraps its icons in its own
+ * element and runs the same jiggle there, so only an icon that is a direct child is moved here.
+ */
+@keyframes iconJiggle {
+  0%,
+  100% {
+    rotate: 0deg;
+  }
+  20% {
+    rotate: -14deg;
+  }
+  40% {
+    rotate: 11deg;
+  }
+  60% {
+    rotate: -7deg;
+  }
+  80% {
+    rotate: 3deg;
+  }
+}
+
+.button:hover:not(:disabled) > svg {
+  animation: iconJiggle 480ms ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button > svg {
+    animation: none !important;
+    transition: none !important;
+  }
+}

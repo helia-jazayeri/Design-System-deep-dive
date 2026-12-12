@@ -1,0 +1,91 @@
+import { defineMessages } from '../define';
+
+/** Sentences and labels built by `src/data/selectors.ts` (link status, chart labels, day parts). */
+export const messages = defineMessages(
+  {
+    'data.status.notOpened': 'Not opened',
+    'data.status.opened': 'Opened',
+    'data.status.paid': 'Paid',
+    'data.status.active': 'Reusable',
+    'data.status.expired': 'Expired',
+    'data.status.inactive': 'Turned off',
+
+    'data.detail.payments': { one: '{count} payment', other: '{count} payments' },
+    'data.detail.paidIn': 'Paid in {duration}',
+    'data.detail.expiredOn': 'Expired {date}',
+    'data.detail.failedTries': { one: '{count} failed try', other: '{count} failed tries' },
+    'data.detail.expiresToday': 'Expires today',
+    'data.detail.expiresTomorrow': 'Expires tomorrow',
+    'data.detail.expiresOn': 'Expires {date}',
+    'data.detail.noExpiry': 'No expiry',
+
+    'data.chart.todaySoFar': 'Today, so far',
+    'data.chart.dayToday': '{day} (today, so far)',
+    'data.chart.compareSameDays': '{month}, same days',
+    'data.chart.weekOf': 'Week of {day}',
+    'data.chart.thisWeek': 'This week',
+    'data.chart.lastSevenDays': 'Last 7 days per point',
+    'data.chart.monthSoFar': '{month} (so far)',
+    'data.chart.tickMonthSoFar': '{month}, so far',
+    'data.chart.perMonth': 'Per month',
+
+    'data.payment': 'Payment',
+    'data.otherItems': { one: '{count} other item', other: '{count} other items' },
+
+    'data.weekday.mon': 'Mon',
+    'data.weekday.tue': 'Tue',
+    'data.weekday.wed': 'Wed',
+    'data.weekday.thu': 'Thu',
+    'data.weekday.fri': 'Fri',
+    'data.weekday.sat': 'Sat',
+    'data.weekday.sun': 'Sun',
+
+    'data.part.night': 'Night',
+    'data.part.morning': 'Morning',
+    'data.part.afternoon': 'Afternoon',
+    'data.part.evening': 'Evening',
+  },
+  {
+    'data.status.notOpened': 'باز نشده',
+    'data.status.opened': 'باز شده',
+    'data.status.paid': 'پرداخت شده',
+    'data.status.active': 'چندبار مصرف',
+    'data.status.expired': 'منقضی شده',
+    'data.status.inactive': 'خاموش',
+
+    'data.detail.payments': { one: '{count} پرداخت', other: '{count} پرداخت' },
+    'data.detail.paidIn': 'پرداخت در {duration}',
+    'data.detail.expiredOn': 'منقضی شد {date}',
+    'data.detail.failedTries': { one: '{count} تلاش ناموفق', other: '{count} تلاش ناموفق' },
+    'data.detail.expiresToday': 'امروز منقضی می‌شود',
+    'data.detail.expiresTomorrow': 'فردا منقضی می‌شود',
+    'data.detail.expiresOn': 'انقضا {date}',
+    'data.detail.noExpiry': 'بدون انقضا',
+
+    'data.chart.todaySoFar': 'امروز، تا الان',
+    'data.chart.dayToday': '{day} (امروز، تا الان)',
+    'data.chart.compareSameDays': '{month}، همین روزها',
+    'data.chart.weekOf': 'هفتهٔ {day}',
+    'data.chart.thisWeek': 'این هفته',
+    'data.chart.lastSevenDays': '۷ روز اخیر در هر نقطه',
+    'data.chart.monthSoFar': '{month} (تا الان)',
+    'data.chart.tickMonthSoFar': '{month}، تا الان',
+    'data.chart.perMonth': 'در هر ماه',
+
+    'data.payment': 'پرداخت',
+    'data.otherItems': { one: '{count} مورد دیگر', other: '{count} مورد دیگر' },
+
+    'data.weekday.mon': 'دوش',
+    'data.weekday.tue': 'سه‌ش',
+    'data.weekday.wed': 'چهار',
+    'data.weekday.thu': 'پنج',
+    'data.weekday.fri': 'جمعه',
+    'data.weekday.sat': 'شنبه',
+    'data.weekday.sun': 'یکش',
+
+    'data.part.night': 'شب',
+    'data.part.morning': 'صبح',
+    'data.part.afternoon': 'بعدازظهر',
+    'data.part.evening': 'عصر',
+  },
+);

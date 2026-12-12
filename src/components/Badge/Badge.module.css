@@ -1,0 +1,58 @@
+.badge {
+  /* A block that clips (not a flex row), so a long label ends in an ellipsis instead of widening the badge. */
+  display: inline-block;
+  max-inline-size: 100%;
+  padding-block: var(--Spacing-1);
+  padding-inline: var(--Padding-L);
+  border-radius: var(--Full);
+  font-size: var(--size-xs);
+  line-height: var(--leading-1);
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: middle;
+}
+
+.badge > svg,
+.dot {
+  vertical-align: middle;
+  margin-inline-end: var(--Gap-xs);
+}
+
+.dot {
+  display: inline-block;
+  inline-size: var(--Spacing-1_5);
+  block-size: var(--Spacing-1_5);
+  border-radius: var(--Full);
+  background-color: currentColor;
+}
+
+/*
+ * Soft tints: the 100 step of each palette with a 700/800 text step. The semantic Background-* tokens
+ * are the 200 step, too loud for a pill; see docs/redesign-token-changes.md.
+ */
+.badge[data-tone='success'] {
+  background-color: var(--Color-green-100);
+  color: var(--Text-success);
+}
+.badge[data-tone='warning'] {
+  background-color: var(--Color-amber-100);
+  color: var(--Color-amber-800);
+}
+.badge[data-tone='error'] {
+  background-color: var(--Color-red-100);
+  color: var(--Text-error);
+}
+.badge[data-tone='brand'] {
+  background-color: var(--Brand-100);
+  color: var(--Text-Brand);
+}
+.badge[data-tone='info'] {
+  background-color: var(--Color-indigo-100);
+  color: var(--Color-indigo-800);
+}
+.badge[data-tone='neutral'] {
+  background-color: var(--Surface-Teritary);
+  color: var(--Text-Secondary);
+}

@@ -1,0 +1,438 @@
+.group {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(var(--Spacing-56), 1fr));
+  gap: var(--Gap-XL);
+  margin: 0;
+}
+
+.stat {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: var(--Gap-xs);
+  min-inline-size: 0;
+}
+
+/* Plain: a number on its own, divided from the next one by a hairline. */
+.group .stat[data-tone='plain'] + .stat[data-tone='plain'] {
+  padding-inline-start: var(--Spacing-6);
+  border-inline-start: 1px solid var(--Border-Secondary);
+}
+
+.label {
+  color: var(--Text-Secondary);
+}
+
+/* Big standalone figures keep proportional digits; see DESIGN.md. Figma size 28px → --size-3xl. */
+.value {
+  margin: 0;
+  font-size: var(--size-3xl);
+  line-height: var(--leading-6);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.02em;
+  color: var(--Text-Primary);
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--Gap-SM);
+  margin: 0;
+  font-size: var(--size-xs);
+  line-height: var(--leading-1);
+  color: var(--Netural-500);
+}
+
+.detail {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--Gap-xs);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--Gap-xxs);
+  min-block-size: var(--Spacing-6);
+  padding-inline: var(--Padding-SM);
+  border-radius: var(--Full);
+  background-color: var(--Surface-Teritary);
+  color: var(--Text-Secondary);
+  font-weight: var(--weight-medium);
+}
+
+.icon {
+  display: none;
+}
+
+.valueNote,
+.aside {
+  display: none;
+}
+
+/*
+ * Coloured card. Gradients are built from the palette primitives (no gradient tokens yet, see
+ * docs/redesign-token-changes.md). The tones are deliberately quiet: each hue is mixed with a deep
+ * neutral (`--stat-calm`), so the four cards read as one family and only a tint tells them apart.
+ * Text stays white; the footer sits on the lightest part, so its chip is a darker translucent pill.
+ */
+.stat:not([data-tone='plain']) {
+  --stat-calm: var(--Color-neutral-700);
+  --stat-hue-from: var(--Color-blue-800);
+  --stat-hue-via: var(--Color-blue-700);
+  --stat-hue-to: var(--Color-blue-600);
+  --stat-from: color-mix(in srgb, var(--stat-hue-from) 72%, var(--stat-calm));
+  --stat-via: color-mix(in srgb, var(--stat-hue-via) 64%, var(--stat-calm));
+  --stat-to: color-mix(in srgb, var(--stat-hue-to) 58%, var(--stat-calm));
+
+  justify-content: flex-start;
+  min-block-size: var(--Spacing-40);
+  padding: var(--Padding-XXL);
+  border-radius: var(--lg);
+  background: linear-gradient(135deg, var(--stat-from) 0%, var(--stat-via) 55%, var(--stat-to) 100%);
+  color: var(--Text-inverse);
+  overflow: hidden;
+}
+
+.stat[data-tone='green'] {
+  --stat-hue-from: var(--Color-emerald-800);
+  --stat-hue-via: var(--Color-emerald-700);
+  --stat-hue-to: var(--Color-emerald-600);
+}
+.stat[data-tone='amber'] {
+  --stat-hue-from: var(--Color-amber-800);
+  --stat-hue-via: var(--Color-amber-700);
+  --stat-hue-to: var(--Color-amber-600);
+}
+.stat[data-tone='indigo'] {
+  --stat-hue-from: var(--Color-indigo-800);
+  --stat-hue-via: var(--Color-indigo-700);
+  --stat-hue-to: var(--Color-indigo-600);
+}
+.stat[data-tone='neutral'] {
+  --stat-hue-from: var(--Netural-800);
+  --stat-hue-via: var(--Netural-700);
+  --stat-hue-to: var(--Netural-600);
+}
+
+/* Soft wave along the bottom edge. */
+.stat:not([data-tone='plain'])::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset-inline: -20%;
+  inset-block-end: calc(var(--Spacing-14) * -1);
+  block-size: var(--Spacing-24);
+  border-radius: 50%;
+  background-color: color-mix(in srgb, var(--Color-white) 10%, transparent);
+}
+
+.stat:not([data-tone='plain']) .label {
+  padding-inline-end: var(--Spacing-14);
+  font-size: var(--size-xs);
+  line-height: var(--leading-1);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--Text-inverse) 82%, transparent);
+}
+
+.stat:not([data-tone='plain']) .value {
+  color: var(--Text-inverse);
+}
+
+.stat:not([data-tone='plain']) .icon {
+  position: absolute;
+  inset-block-start: var(--Spacing-5);
+  inset-inline-end: var(--Spacing-5);
+  display: grid;
+  place-items: center;
+  inline-size: var(--Spacing-10);
+  block-size: var(--Spacing-10);
+  border-radius: var(--md);
+  background-color: color-mix(in srgb, var(--Color-white) 20%, transparent);
+}
+
+.stat:not([data-tone='plain']) .footer {
+  margin-block-start: auto;
+  padding-block-start: var(--Gap-LG);
+  color: color-mix(in srgb, var(--Text-inverse) 90%, transparent);
+}
+
+.stat:not([data-tone='plain']) .chip {
+  background-color: color-mix(in srgb, var(--Color-black) 16%, transparent);
+  color: var(--Text-inverse);
+}
+
+/*
+ * Soft card: the same tones, drawn quietly. White card, tinted icon tile, dark figure.
+ * Used outside the dashboard, so the gradient cards stay special to it.
+ */
+.stat[data-variant='soft'] {
+  --stat-tint: var(--Color-blue-100);
+  --stat-ink: var(--Brand-700);
+
+  border: 1px solid var(--Border-Secondary);
+  background: var(--Surface-Primary);
+  color: var(--Text-Primary);
+  min-block-size: 0;
+}
+.stat[data-variant='soft'][data-tone='green'] {
+  --stat-tint: var(--Color-emerald-100);
+  --stat-ink: var(--Color-emerald-700);
+}
+.stat[data-variant='soft'][data-tone='amber'] {
+  --stat-tint: var(--Color-amber-100);
+  --stat-ink: var(--Color-amber-700);
+}
+.stat[data-variant='soft'][data-tone='indigo'] {
+  --stat-tint: var(--Color-indigo-100);
+  --stat-ink: var(--Color-indigo-700);
+}
+.stat[data-variant='soft'][data-tone='neutral'] {
+  --stat-tint: var(--Surface-Teritary);
+  --stat-ink: var(--Netural-700);
+}
+
+.stat[data-variant='soft']::after {
+  content: none;
+}
+
+.stat[data-variant='soft'] .label {
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: var(--size-sm);
+  line-height: var(--leading-2);
+  color: var(--Text-Secondary);
+}
+
+.stat[data-variant='soft'] .value {
+  color: var(--Text-Primary);
+}
+
+.stat[data-variant='soft'] .icon {
+  background-color: var(--stat-tint);
+  color: var(--stat-ink);
+}
+
+.stat[data-variant='soft'] .footer {
+  color: var(--Netural-500);
+}
+
+.stat[data-variant='soft'] .chip {
+  background-color: var(--stat-tint);
+  color: var(--stat-ink);
+}
+
+/*
+ * Metric card: the figure and its trend on one line, a footer with two items, and a strip of the tone's
+ * gradient along the bottom edge. Shares the soft card's tint and ink; the strip reads the solid gradient.
+ */
+.stat[data-variant='metric'] {
+  --stat-tint: var(--Color-blue-100);
+  --stat-ink: var(--Brand-700);
+  --metric-card-shadow: 0 1px 2px color-mix(in srgb, var(--Color-black) 6%, transparent);
+
+  /* Flex, not grid: a very long figure pushes its trend onto the next line instead of squeezing it to nothing. */
+  display: flex;
+  flex-flow: row wrap;
+  align-items: baseline;
+  column-gap: var(--Gap-MD);
+  row-gap: var(--Gap-LG);
+  min-block-size: 0;
+  padding: var(--Padding-XXL) var(--Padding-XXL) calc(var(--Padding-XXL) + var(--Spacing-1_5));
+  border: 1px solid var(--Border-Secondary);
+  background: var(--Surface-Primary);
+  box-shadow: var(--metric-card-shadow);
+  color: var(--Text-Primary);
+}
+.stat[data-variant='metric'][data-tone='green'] {
+  --stat-tint: var(--Color-emerald-100);
+  --stat-ink: var(--Color-emerald-700);
+}
+.stat[data-variant='metric'][data-tone='amber'] {
+  --stat-tint: var(--Color-amber-100);
+  --stat-ink: var(--Color-amber-700);
+}
+.stat[data-variant='metric'][data-tone='indigo'] {
+  --stat-tint: var(--Color-indigo-100);
+  --stat-ink: var(--Color-indigo-700);
+}
+.stat[data-variant='metric'][data-tone='neutral'] {
+  --stat-tint: var(--Surface-Teritary);
+  --stat-ink: var(--Netural-700);
+}
+
+/* The coloured strip, clipped to the card's rounded corners. It is thin, so it keeps the full hue. */
+.stat[data-variant='metric'] {
+  --stat-from: var(--stat-hue-from);
+  --stat-via: var(--stat-hue-via);
+  --stat-to: var(--stat-hue-to);
+}
+.stat[data-variant='metric']::after {
+  content: '';
+  position: absolute;
+  z-index: auto;
+  inset-inline: 0;
+  inset-block-end: 0;
+  block-size: var(--Spacing-1_5);
+  border-radius: 0;
+  background: linear-gradient(90deg, var(--stat-from), var(--stat-via) 55%, var(--stat-to));
+}
+
+.stat[data-variant='metric'] .label {
+  flex: 0 0 100%;
+  padding-inline-end: var(--Spacing-14);
+  font-size: var(--size-base);
+  line-height: var(--leading-3);
+  font-weight: var(--weight-normal);
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--Text-Secondary);
+}
+
+.stat[data-variant='metric'] .icon {
+  position: absolute;
+  inset-block-start: var(--Spacing-5);
+  inset-inline-end: var(--Spacing-5);
+  display: grid;
+  place-items: center;
+  inline-size: var(--Spacing-11);
+  block-size: var(--Spacing-11);
+  border-radius: var(--lg);
+  background-color: var(--stat-tint);
+  color: var(--stat-ink);
+}
+
+.stat[data-variant='metric'] .value {
+  color: var(--Text-Primary);
+  font-size: var(--size-4xl);
+  line-height: var(--leading-7);
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  max-inline-size: 100%;
+}
+
+.stat[data-variant='metric'] .valueNote {
+  flex: 0 1 auto;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--Gap-SM);
+  min-inline-size: 0;
+  margin: 0;
+}
+
+.trend {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--Gap-xxs);
+  font-size: var(--size-sm);
+  line-height: var(--leading-2);
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.trend[data-tone='success'] {
+  color: var(--Text-success);
+}
+.trend[data-tone='error'] {
+  color: var(--Text-error);
+}
+.trend[data-tone='neutral'] {
+  color: var(--Text-Secondary);
+}
+
+.unit {
+  font-size: var(--size-sm);
+  line-height: var(--leading-2);
+  color: var(--Text-Secondary);
+}
+
+.stat[data-variant='metric'] .footer {
+  flex: 0 0 100%;
+  margin-block-start: 0;
+  padding-block-start: 0;
+  justify-content: space-between;
+  column-gap: var(--Gap-LG);
+  font-size: var(--size-sm);
+  line-height: var(--leading-2);
+  color: var(--Netural-500);
+}
+
+.stat[data-variant='metric'] .chip {
+  background-color: var(--stat-tint);
+  color: var(--stat-ink);
+}
+
+.stat[data-variant='metric'] .aside {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--Gap-xs);
+  margin-inline-start: auto;
+}
+
+/* Tablets show the cards two by two, phones one under the other. */
+@media (max-width: 1100px) {
+  .group {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .group {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--Gap-LG);
+  }
+  .stat[data-variant='metric'] .value {
+    font-size: var(--size-3xl);
+    line-height: var(--leading-6);
+  }
+}
+
+/*
+ * Right-to-left: Persian letters join, so tracking must be off. The gradients run from the start corner, so they
+ * are drawn the other way round.
+ */
+[dir='rtl'] .value,
+[dir='rtl'] .stat:not([data-tone='plain']) .label,
+[dir='rtl'] .stat[data-variant='metric'] .value {
+  letter-spacing: normal;
+  text-transform: none;
+}
+[dir='rtl'] .stat[data-variant='solid'] {
+  background: linear-gradient(225deg, var(--stat-from) 0%, var(--stat-via) 55%, var(--stat-to) 100%);
+}
+[dir='rtl'] .stat[data-variant='metric']::after {
+  background: linear-gradient(270deg, var(--stat-from), var(--stat-via) 55%, var(--stat-to));
+}
+
+/* Long labels and details wrap inside the card instead of widening it. */
+.label,
+.detail,
+.unit {
+  overflow-wrap: anywhere;
+}
+.value {
+  overflow-wrap: anywhere;
+}
+
+/*
+ * Dark theme: the amber, indigo and neutral text steps are lighter in dark, so the gradient cards use
+ * other (unchanged) palette steps and keep their white text.
+ */
+:global(:root[data-theme='dark']) .stat[data-tone='amber'] {
+  --stat-hue-from: var(--Color-orange-800);
+  --stat-hue-via: var(--Color-orange-700);
+  --stat-hue-to: var(--Color-amber-600);
+}
+:global(:root[data-theme='dark']) .stat[data-tone='indigo'] {
+  --stat-hue-from: var(--Color-indigo-900);
+}
+:global(:root[data-theme='dark']) .stat[data-tone='neutral'] {
+  --stat-hue-from: var(--Color-neutral-800);
+  --stat-hue-via: var(--Color-neutral-700);
+  --stat-hue-to: var(--Color-neutral-500);
+}

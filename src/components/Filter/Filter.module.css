@@ -1,0 +1,131 @@
+.root {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--Gap-SM);
+  min-inline-size: 0;
+}
+
+/* Number of ticked options, inside the button. */
+.badge {
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: var(--Spacing-5);
+  block-size: var(--Spacing-5);
+  padding-inline: var(--Spacing-1_5);
+  border-radius: var(--Full);
+  background-color: var(--Surface-Brand);
+  color: var(--Text-inverse);
+  font-size: var(--size-xs);
+  line-height: var(--leading-1);
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--Gap-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--Gap-xs);
+  max-inline-size: var(--Spacing-60);
+  block-size: var(--Spacing-8);
+  padding-inline: var(--Padding-L) var(--Padding-SM);
+  border: 1px solid var(--Brand-100);
+  border-radius: var(--Full);
+  background-color: var(--Brand-50);
+  color: var(--Text-Brand);
+  font: inherit;
+  font-size: var(--size-sm);
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 120ms ease;
+}
+
+.chip:hover {
+  background-color: var(--Brand-100);
+}
+
+.chip:focus-visible {
+  outline: 2px solid var(--Border-Brand);
+  outline-offset: var(--Spacing-0_5);
+}
+
+.chipLabel {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dot {
+  flex: none;
+  inline-size: var(--Spacing-2);
+  block-size: var(--Spacing-2);
+  border-radius: var(--Full);
+  background-color: var(--Netural-400);
+}
+.dot[data-tone='brand'] {
+  background-color: var(--Brand-600);
+}
+.dot[data-tone='success'] {
+  background-color: var(--Color-emerald-500);
+}
+.dot[data-tone='warning'] {
+  background-color: var(--Color-amber-500);
+}
+.dot[data-tone='error'] {
+  background-color: var(--Icon-error);
+}
+
+/* Inside the window: one row per option, the count at the end. */
+.list {
+  /* A long list (a year of months) scrolls inside the window instead of stretching it. */
+  max-block-size: 50vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--Spacing-0_5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: var(--Gap-SM);
+  padding: var(--Padding-SM) var(--Padding-M);
+  border-radius: var(--Radius-2_5);
+  transition: background-color 120ms ease;
+}
+
+.option:hover {
+  background-color: var(--Surface-Secondary);
+}
+
+/* The label is the click target: the whole row, up to the dot and the count. */
+.check {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.count {
+  flex: none;
+  min-inline-size: var(--Spacing-6);
+  color: var(--Netural-500);
+  font-size: var(--size-sm);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.clear {
+  margin-inline-end: auto;
+}

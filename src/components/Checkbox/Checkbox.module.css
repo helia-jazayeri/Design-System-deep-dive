@@ -1,0 +1,97 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+}
+
+.root {
+  --checkbox-size: 18px;
+  --checkbox-check: 14px;
+
+  display: inline-flex;
+  align-items: flex-start;
+  max-inline-size: 100%;
+  gap: var(--Gap-MD);
+  cursor: pointer;
+}
+
+.input {
+  position: absolute;
+  opacity: 0;
+  inline-size: 0;
+  block-size: 0;
+}
+
+.control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-block-start: var(--Spacing-0_5);
+  inline-size: var(--checkbox-size);
+  block-size: var(--checkbox-size);
+  border: 1.5px solid var(--Netural-400);
+  border-radius: var(--sm);
+  background-color: var(--Surface-Primary);
+  color: var(--Icon-inverse);
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease;
+}
+
+.check {
+  inline-size: var(--checkbox-check);
+  block-size: var(--checkbox-check);
+  opacity: 0;
+}
+
+.input:checked + .control {
+  background-color: var(--Surface-Brand);
+  border-color: var(--Border-Brand);
+}
+.input:checked + .control .check {
+  opacity: 1;
+}
+
+.input:focus-visible + .control {
+  outline: 2px solid var(--Border-Brand);
+  outline-offset: 1px;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.label {
+  font-size: var(--size-sm);
+  line-height: var(--leading-3);
+  color: var(--Text-Primary);
+}
+
+.description {
+  font-size: var(--size-xs);
+  line-height: var(--leading-1);
+  color: var(--Netural-500);
+}
+
+.extra {
+  padding-block-start: var(--Spacing-2);
+  padding-inline-start: var(--Spacing-8);
+}
+
+/* Disabled */
+.input:disabled + .control {
+  border-color: var(--Netural-200);
+}
+.input:disabled:checked + .control {
+  background-color: var(--Brand-300);
+  border-color: var(--Brand-300);
+}
+.input:disabled ~ .text .label {
+  color: var(--Text-Disable);
+}
+.root:has(.input:disabled) {
+  cursor: not-allowed;
+}

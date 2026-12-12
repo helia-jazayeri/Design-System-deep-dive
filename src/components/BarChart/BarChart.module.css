@@ -1,0 +1,132 @@
+.root {
+  position: relative;
+  inline-size: 100%;
+  min-inline-size: 0;
+  border-radius: var(--sm);
+}
+
+.root:focus-visible {
+  outline: 2px solid var(--Border-Brand);
+  outline-offset: var(--Spacing-1);
+}
+
+.svg {
+  display: block;
+  max-inline-size: 100%;
+  overflow: visible;
+}
+
+.grid {
+  stroke: var(--Border-Secondary);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+
+.baseline {
+  stroke: var(--Border-Primary);
+  stroke-width: 1;
+}
+
+.tick {
+  fill: var(--Netural-500);
+  font-size: var(--size-xs);
+}
+
+.tickLine {
+  fill: var(--Color-amber-700);
+}
+
+.tickStrong {
+  fill: var(--Text-Brand);
+  font-weight: var(--weight-semibold);
+}
+
+.hover {
+  fill: var(--Surface-Secondary);
+}
+
+/* Bars in a lighter brand step; the highlighted or hovered bar in full brand. */
+.bar {
+  fill: var(--Brand-500);
+  transition: fill 120ms ease;
+}
+
+.barStrong {
+  fill: var(--Surface-Brand);
+}
+
+/* Second measure: amber line, as in the reference dashboard. Primitive: no chart tokens yet. */
+.line {
+  fill: none;
+  stroke: var(--Color-amber-500);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.lineDot {
+  fill: var(--Surface-Primary);
+  stroke: var(--Color-amber-500);
+  stroke-width: 2;
+}
+
+.lineDotActive {
+  fill: var(--Color-amber-500);
+}
+
+.tooltip {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: var(--Spacing-0_5);
+  padding: var(--Padding-SM) var(--Padding-L);
+  border-radius: var(--Radius-2_5);
+  background-color: var(--Netural-900);
+  color: var(--Text-inverse);
+  font-size: var(--size-xs);
+  line-height: var(--leading-1);
+  pointer-events: none;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.tooltipTitle {
+  font-weight: var(--weight-medium);
+  padding-block-end: var(--Spacing-1);
+}
+
+.tooltipRow {
+  display: flex;
+  align-items: center;
+  gap: var(--Gap-xs);
+}
+
+.tooltipValue {
+  margin-inline-start: auto;
+  padding-inline-start: var(--Spacing-4);
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+}
+
+.keyBar {
+  inline-size: var(--Spacing-2_5);
+  block-size: var(--Spacing-2_5);
+  border-radius: var(--xs);
+  background-color: var(--Brand-400);
+}
+
+.keyLine {
+  inline-size: var(--Spacing-2_5);
+  block-size: var(--Spacing-2_5);
+  border-radius: var(--Full);
+  background-color: var(--Color-amber-400);
+}
+
+.live {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

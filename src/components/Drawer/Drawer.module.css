@@ -1,0 +1,187 @@
+.drawer {
+  --drawer-shadow: 0 16px 48px color-mix(in srgb, var(--Color-black) 16%, transparent);
+  --drawer-in: 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background-color: var(--Surface-Primary);
+  color: var(--Text-Primary);
+  overflow: hidden;
+  opacity: 0;
+  /* `overlay` and `display` are transitioned too, so the dialog stays on screen while it fades out. */
+  transition:
+    opacity 180ms ease,
+    transform var(--drawer-in),
+    overlay 220ms allow-discrete,
+    display 220ms allow-discrete;
+}
+
+/* Modal: a centred card that rises and scales in. */
+.drawer[data-variant='modal'] {
+  inset: 0;
+  margin: auto;
+  inline-size: min(calc(100% - var(--Spacing-8)), var(--Spacing-96) + var(--Spacing-24));
+  block-size: fit-content;
+  max-block-size: min(calc(100dvh - var(--Spacing-12)), calc(var(--Spacing-96) * 2 + var(--Spacing-24)));
+  border: 1px solid var(--Border-Secondary);
+  border-radius: var(--lg);
+  box-shadow: var(--drawer-shadow);
+  transform: translateY(var(--Spacing-4)) scale(0.97);
+}
+
+/* Side: full height at inline-end, slides in from the edge (the other way in right-to-left pages). */
+.drawer[data-variant='side'] {
+  inset-inline: auto 0;
+  inset-block: 0;
+  inline-size: min(100%, var(--Spacing-96) + var(--Spacing-14));
+  max-inline-size: 100%;
+  block-size: 100%;
+  max-block-size: 100%;
+  border-inline-start: 1px solid var(--Border-Secondary);
+  transform: translateX(100%);
+}
+
+:global([dir='rtl']) .drawer[data-variant='side'] {
+  transform: translateX(-100%);
+}
+
+/* The open state comes after the variants so it wins at equal specificity. */
+.drawer[open],
+.drawer[data-variant='modal'][open],
+.drawer[data-variant='side'][open],
+:global([dir='rtl']) .drawer[data-variant='side'][open] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Where the entrance starts. It must come after the open rule above: at equal specificity the later rule wins. */
+@starting-style {
+  .drawer[open] {
+    opacity: 0;
+  }
+  .drawer[data-variant='modal'][open] {
+    transform: translateY(var(--Spacing-4)) scale(0.97);
+  }
+  .drawer[data-variant='side'][open] {
+    transform: translateX(100%);
+  }
+  :global([dir='rtl']) .drawer[data-variant='side'][open] {
+    transform: translateX(-100%);
+  }
+}
+
+/* No overlay token exists yet; the darkest neutral at low opacity stands in. */
+.drawer::backdrop {
+  background-color: var(--Netural-950);
+  opacity: 0;
+  transition:
+    opacity 200ms ease,
+    overlay 220ms allow-discrete,
+    display 220ms allow-discrete;
+}
+
+.drawer[open]::backdrop {
+  opacity: 0.24;
+}
+
+@starting-style {
+  .drawer[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  block-size: 100%;
+  max-block-size: inherit;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--Gap-LG);
+  padding: var(--Padding-XXL);
+  border-block-end: 1px solid var(--Border-Secondary);
+}
+
+/* The close button stays on the physical right, also in right-to-left pages. */
+:global([dir='rtl']) .header {
+  flex-direction: row-reverse;
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: var(--Gap-xxs);
+  min-inline-size: 0;
+}
+
+.title {
+  margin: 0;
+  font-size: var(--size-lg);
+  line-height: var(--leading-4);
+  font-weight: var(--weight-medium);
+  overflow-wrap: anywhere;
+}
+
+.description {
+  margin: 0;
+  color: var(--Netural-500);
+  overflow-wrap: anywhere;
+}
+
+.body {
+  flex: 1;
+  min-block-size: 0;
+  min-inline-size: 0;
+  overflow-y: auto;
+  padding: var(--Padding-XXL);
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--Gap-SM);
+  padding: var(--Padding-XL) var(--Padding-XXL);
+  border-block-start: 1px solid var(--Border-Secondary);
+}
+
+/* Dark theme: a 24% backdrop does not dim a dark page enough to lift the panel. */
+:global(:root[data-theme='dark']) .drawer[open]::backdrop {
+  opacity: 0.6;
+}
+
+/* Phones: the modal becomes a sheet that rises from the bottom edge. */
+@media (max-width: 640px) {
+  .drawer[data-variant='modal'] {
+    inset-block: auto 0;
+    inline-size: 100%;
+    max-inline-size: 100%;
+    max-block-size: 90dvh;
+    margin-block-end: 0;
+    border-inline: 0;
+    border-block-end: 0;
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+    transform: translateY(100%);
+  }
+  .drawer[data-variant='modal'][open] {
+    transform: none;
+  }
+  @starting-style {
+    .drawer[data-variant='modal'][open] {
+      transform: translateY(100%);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drawer,
+  .drawer::backdrop {
+    transition: none;
+  }
+}

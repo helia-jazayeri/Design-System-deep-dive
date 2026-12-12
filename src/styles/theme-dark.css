@@ -1,0 +1,133 @@
+/*
+ * Dark theme. It overrides the VALUES of existing tokens under :root[data-theme='dark'] and adds no new
+ * token names (src/test/theme.test.tsx checks that). Component CSS keeps using the same tokens, so it needs
+ * no per-theme rules except where a value is hard-wired for light (a few small `:global(:root[data-theme='dark'])`
+ * blocks in module.css files). The Figma tokens.css has no dark mode yet: every value below is a proposed
+ * Figma addition, listed in DESIGN.md "Dark theme" and docs/redesign-token-changes.md.
+ *
+ * Elevation, darkest to lightest: page #0a0a0a, card / menu / top bar #171717, tile #1c1c1c, hover / track
+ * #262626, tooltip / toast #404040. Text is #fafafa / #d4d4d4 / #a3a3a3 (muted). Brand blue stays blue:
+ * fills are blue-600 with white text, brand text and rings are light blue (blue-300 / blue-400).
+ *
+ * Scales that are only ever used as a fixed colour (gradients, chart series, window dots, toast icons):
+ * Color-blue-*, emerald-500/600/800, green-300/400/600, red-300/400/600, cyan-500, amber-400/500/600,
+ * indigo-400/500/600, black and white are NOT overridden.
+ */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  background-color: var(--Background-Secondary);
+  scrollbar-color: var(--Netural-400) var(--Background-Secondary);
+
+  /* ---- Neutral scale (surfaces, hairlines, muted text, dark floating surfaces) ---- */
+  --Netural-50: #171717;
+  --Netural-100: #1c1c1c;
+  --Netural-200: #2e2e2e; /* hairline, hover fill of secondary buttons */
+  --Netural-300: #5a5a5a; /* "other" slice, stage dots */
+  --Netural-400: #8c8c8c; /* placeholder, hover border, compare line */
+  --Netural-500: #a3a3a3; /* muted text: meta lines, table headers, captions */
+  --Netural-600: #b8b8b8;
+  --Netural-700: #d4d4d4; /* Text-Secondary, Icon-Secondary */
+  --Netural-800: #e5e5e5;
+  --Netural-900: #404040; /* tooltip and toast surface: lighter than the card so it floats; text stays white */
+  --Netural-950: #000000; /* backdrop base */
+
+  /* ---- Brand scale: 50-300 are dark tints, 600 and 800 are the fills, 700 and 900 read as light ---- */
+  --Brand-50: #172852;
+  --Brand-100: #1b2d63;
+  --Brand-200: #1e3270;
+  --Brand-300: #254596;
+  --Brand-600: #1d4ed8;
+  --Brand-700: #60a5fa;
+  --Brand-800: #2563eb;
+  --Brand-900: #dbeafe;
+
+  /* ---- Page, surfaces ---- */
+  --Background-Primary: var(--Color-neutral-900);
+  --Background-Secondary: var(--Color-neutral-950);
+  --Background-Teritary: var(--Color-neutral-800);
+  --Surface-Primary: var(--Color-neutral-900);
+  --Surface-Secondary: #1c1c1c;
+  --Surface-Teritary: var(--Color-neutral-800);
+
+  /* ---- Text and icons ---- */
+  --Text-Primary: var(--Color-neutral-50);
+  --Text-Brand: var(--Color-blue-300);
+  --Text-Disable: #7a7a7a;
+  --Icon-Primary: var(--Color-neutral-50);
+  --Icon-Brand: var(--Color-blue-300);
+  --Icon-Disable: #7a7a7a;
+
+  /* ---- Borders and buttons ---- */
+  --Border-Secondary: var(--Netural-200); /* hairline */
+  --Border-Primary: #686868; /* input and outlined-button border: 3:1 on the card */
+  --Border-Brand: var(--Color-blue-400); /* focus ring, outlined primary, selected */
+  --Button-Hover: var(--Color-blue-700);
+  --Button-Disable: #2a2a2a;
+
+  /* ---- Status: text, icon, and the semantic fills ---- */
+  --Text-success: var(--Color-green-400);
+  --Text-warning: var(--Color-amber-400);
+  --Text-error: var(--Color-red-300);
+  --Text-info: var(--Color-yellow-300);
+  --Icon-success: var(--Color-green-400);
+  --Icon-warning: var(--Color-amber-400);
+  --Icon-error: var(--Color-red-300);
+  --Icon-info: var(--Color-yellow-300);
+  --Background-success: var(--Color-green-950);
+  --Background-warning: var(--Color-orange-950);
+  --Background-error: var(--Color-red-950);
+  --Background-info: var(--Color-yellow-950);
+  --Surface-success: var(--Color-green-900);
+  --Surface-warning: var(--Color-orange-900);
+  --Surface-error: var(--Color-red-900);
+  --Surface-info: var(--Color-yellow-900);
+  --Border-success: var(--Color-green-900);
+  --Border-warning: var(--Color-orange-900);
+  --Border-error: var(--Color-red-900);
+  --Border-info: var(--Color-yellow-900);
+
+  /* ---- Soft status pills and tiles: a dark 100 tint with a light text step ---- */
+  --Color-green-50: #0d2a1b;
+  --Color-green-100: #123524;
+  --Color-red-50: #2a1214;
+  --Color-red-100: #3b1519;
+  --Color-red-200: #5a1f24; /* notice border */
+  --Color-amber-50: #2a2008;
+  --Color-amber-100: #3a2a0c;
+  --Color-amber-200: #5a4210; /* notice border */
+  --Color-amber-700: #fbbf24; /* ink on the amber tint (Stat, Home, chart count label) */
+  --Color-amber-800: #fcd34d; /* warning pill text */
+  --Color-emerald-100: #0f2f26;
+  --Color-emerald-700: #34d399;
+  --Color-indigo-100: #23244f;
+  --Color-indigo-700: #a5b4fc;
+  --Color-indigo-800: #c7d2fe; /* info pill text */
+  --Color-blue-50: #172852;
+  --Color-blue-100: #1b2d63;
+
+  /* ---- Switch off track ---- */
+  --Color-gray-200: #6b6b72;
+}
+
+/* Native controls, selection and autofill. */
+:root[data-theme='dark'] ::selection {
+  background-color: color-mix(in srgb, var(--Color-blue-500) 45%, transparent);
+  color: var(--Text-Primary);
+}
+
+:root[data-theme='dark'] input:-webkit-autofill,
+:root[data-theme='dark'] input:-webkit-autofill:hover,
+:root[data-theme='dark'] input:-webkit-autofill:focus,
+:root[data-theme='dark'] textarea:-webkit-autofill,
+:root[data-theme='dark'] select:-webkit-autofill {
+  -webkit-text-fill-color: var(--Text-Primary);
+  caret-color: var(--Text-Primary);
+  box-shadow: 0 0 0 1000px var(--Surface-Primary) inset;
+  transition: background-color 9999s ease-out;
+}
+
+/* color-scheme: dark already draws light spinners and a light date icon; keep the date icon crisp. */
+:root[data-theme='dark'] input[type='date']::-webkit-calendar-picker-indicator,
+:root[data-theme='dark'] input[type='time']::-webkit-calendar-picker-indicator {
+  opacity: 0.8;
+}

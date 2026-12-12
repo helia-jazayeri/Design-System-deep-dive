@@ -1,0 +1,209 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  inline-size: 100%;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--Gap-LG);
+  padding: var(--Padding-XL);
+  border-block-end: 1px solid var(--Border-Secondary);
+}
+
+.scroll {
+  overflow-x: auto;
+}
+
+.table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.caption {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Grey band with small-caps labels, as the reference tables. */
+.headerCell {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  block-size: var(--Spacing-11);
+  padding-inline: var(--Spacing-3);
+  border-block-end: 1px solid var(--Border-Secondary);
+  background-color: var(--Surface-Secondary);
+  font-size: var(--size-xs);
+  line-height: var(--leading-1);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--Netural-500);
+  text-align: start;
+  white-space: nowrap;
+}
+
+.headerCell:first-child,
+.cell:first-child {
+  padding-inline-start: var(--Padding-XXL);
+}
+.headerCell:last-child,
+.cell:last-child {
+  padding-inline-end: var(--Padding-XXL);
+}
+
+.cell {
+  block-size: var(--Spacing-16);
+  padding-inline: var(--Spacing-3);
+  border-block-end: 1px solid var(--Border-Secondary);
+  font-size: var(--size-sm);
+  line-height: var(--leading-2);
+  color: var(--Text-Primary);
+  vertical-align: middle;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
+}
+
+/* Row number: small, muted, digits line up. */
+.rowNumber {
+  color: var(--Netural-500);
+  font-variant-numeric: tabular-nums;
+}
+
+.row:last-child .cell {
+  border-block-end: 0;
+}
+
+[data-align='center'] {
+  text-align: center;
+}
+[data-align='end'] {
+  text-align: end;
+}
+
+.row[data-clickable] {
+  cursor: pointer;
+}
+.row[data-clickable]:hover .cell {
+  background-color: var(--Surface-Secondary);
+}
+.row[data-clickable]:focus-visible {
+  outline: 2px solid var(--Border-Brand);
+  outline-offset: -2px;
+}
+
+.empty {
+  padding-block: var(--Spacing-12);
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--Gap-LG);
+  padding: var(--Spacing-4) var(--Padding-XXL);
+  border-block-start: 1px solid var(--Border-Secondary);
+}
+
+/* Squeezed widths: secondary columns step aside so the first column is never crushed to nothing. */
+@media (min-width: 761px) and (max-width: 900px), (min-width: 1101px) and (max-width: 1280px) {
+  [data-secondary] {
+    display: none;
+  }
+}
+
+/*
+ * Phones: each row becomes a small card. The first cell is the title across the top, the cells that have a text
+ * header sit two by two with their header as a small label, and a cell without a header (the row actions) goes
+ * last, at the end. Clickable rows keep working: the whole card is the row.
+ */
+@media (max-width: 760px) {
+  .table,
+  .table tbody {
+    display: block;
+  }
+  .table colgroup {
+    display: none;
+  }
+  .table thead {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--Gap-MD) var(--Gap-LG);
+    padding: var(--Padding-XL);
+    border-block-end: 1px solid var(--Border-Secondary);
+  }
+  .row:last-child {
+    border-block-end: 0;
+  }
+
+  .cell {
+    display: block;
+    block-size: auto;
+    min-inline-size: 0;
+    padding: 0;
+    border: 0;
+    overflow: visible;
+    overflow-wrap: anywhere;
+    text-align: start;
+  }
+  .headerCell:first-child,
+  .cell:first-child,
+  .cell:last-child {
+    padding-inline: 0;
+  }
+  /* The row number is for wide screens: on a phone the card's first cell is the title. */
+  .table .cell[data-row-number] {
+    display: none;
+  }
+  .cell[data-primary] {
+    grid-column: 1 / -1;
+    padding-inline: 0;
+  }
+  .cell[data-label]:not([data-primary])::before {
+    content: attr(data-label);
+    display: block;
+    margin-block-end: var(--Spacing-0_5);
+    font-size: var(--size-xs);
+    line-height: var(--leading-1);
+    font-weight: var(--weight-medium);
+    letter-spacing: var(--tracking-wider);
+    text-transform: uppercase;
+    color: var(--Netural-500);
+  }
+  .cell:not([data-label]):not([data-primary]) {
+    grid-column: 1 / -1;
+    justify-self: end;
+  }
+
+  .row[data-clickable]:hover {
+    background-color: var(--Surface-Secondary);
+  }
+  .row[data-clickable]:hover .cell {
+    background-color: transparent;
+  }
+
+  .toolbar,
+  .footer {
+    padding-inline: var(--Padding-XL);
+  }
+  .footer {
+    flex-wrap: wrap;
+  }
+}

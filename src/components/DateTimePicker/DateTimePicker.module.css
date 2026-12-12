@@ -1,0 +1,475 @@
+/* A field that opens a calendar, then a round clock. Field look matches Input; the panel matches DateRangePicker. */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--Gap-xs);
+  inline-size: 100%;
+}
+
+.label {
+  font-size: var(--size-sm);
+  line-height: var(--leading-2);
+  font-weight: var(--weight-medium);
+  color: var(--Text-Primary);
+  overflow-wrap: anywhere;
+}
+
+.required {
+  color: var(--Color-amber-500);
+}
+
+.optional {
+  font-weight: var(--weight-normal);
+  color: var(--Netural-500);
+}
+
+.anchor {
+  position: relative;
+}
+
+.trigger {
+  display: flex;
+  align-items: center;
+  gap: var(--Gap-SM);
+  inline-size: 100%;
+  min-block-size: var(--Spacing-10);
+  padding-block: 0;
+  padding-inline: var(--Padding-L);
+  background-color: var(--Surface-Primary);
+  border: 1px solid var(--Border-Primary);
+  border-radius: var(--Radius-2_5);
+  font: inherit;
+  font-size: var(--size-sm);
+  line-height: var(--leading-2);
+  color: var(--Text-Primary);
+  text-align: start;
+  cursor: pointer;
+  transition: border-color 120ms ease;
+}
+.trigger:hover:not(:disabled) {
+  border-color: var(--Netural-400);
+}
+.trigger:focus-visible,
+.trigger[aria-expanded='true'] {
+  border-color: var(--Border-Brand);
+  outline: 1px solid var(--Border-Brand);
+}
+
+.value {
+  flex: 1;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.value[data-placeholder] {
+  color: var(--Netural-400);
+}
+
+.icon {
+  flex: none;
+  color: var(--Icon-Secondary);
+}
+
+.helper {
+  display: flex;
+  align-items: center;
+  gap: var(--Gap-xs);
+  margin: 0;
+  font-size: var(--size-xs);
+  line-height: var(--leading-1);
+  color: var(--Netural-500);
+  overflow-wrap: anywhere;
+}
+
+.field[data-invalid] .trigger {
+  border-color: var(--Text-error);
+}
+.field[data-invalid] .helper {
+  color: var(--Text-error);
+}
+
+.field[data-disabled] .trigger {
+  background-color: var(--Surface-Secondary);
+  color: var(--Text-Disable);
+  cursor: not-allowed;
+}
+
+/* ---- Panel ---- */
+.panel {
+  --picker-shadow: 0 8px 24px color-mix(in srgb, var(--Color-black) 12%, transparent);
+  --picker-day: var(--Spacing-10);
+
+  position: absolute;
+  z-index: 30;
+  inset-block-start: calc(100% + var(--Gap-SM));
+  inset-inline-start: 0;
+  inline-size: calc(var(--picker-day) * 7 + var(--Padding-XL) * 2);
+  max-inline-size: calc(100vw - var(--Spacing-8));
+  border: 1px solid var(--Border-Secondary);
+  border-radius: var(--lg);
+  background-color: var(--Surface-Primary);
+  box-shadow: var(--picker-shadow);
+  color: var(--Text-Primary);
+  animation: panelIn 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes panelIn {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--Spacing-2) * -1)) scale(0.97);
+  }
+}
+
+@keyframes stepIn {
+  from {
+    opacity: 0;
+    transform: translateX(calc(var(--Spacing-3) * var(--flow, 1)));
+  }
+}
+
+:global([dir='rtl']) .panel {
+  --flow: -1;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  padding-block-start: var(--Padding-XL);
+  animation: stepIn 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* ---- Day step ---- */
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: var(--Padding-XL);
+  padding-block-end: var(--Spacing-2);
+}
+
+.month {
+  font-size: var(--size-base);
+  line-height: var(--leading-3);
+  font-weight: var(--weight-semibold);
+}
+
+.arrows {
+  display: flex;
+  gap: var(--Spacing-1);
+}
+
+.nav {
+  display: grid;
+  place-items: center;
+  inline-size: var(--Spacing-8);
+  block-size: var(--Spacing-8);
+  padding: 0;
+  border: 0;
+  border-radius: var(--Radius-2_5);
+  background: transparent;
+  color: var(--Text-Secondary);
+  cursor: pointer;
+}
+.nav:hover:not(:disabled) {
+  background-color: var(--Surface-Teritary);
+  color: var(--Text-Primary);
+}
+.nav:disabled {
+  color: var(--Text-Disable);
+  cursor: default;
+}
+
+.grid {
+  margin-inline: var(--Padding-XL);
+  border-collapse: collapse;
+}
+
+.weekday {
+  inline-size: var(--picker-day);
+  block-size: var(--Spacing-8);
+  font-size: var(--size-xs);
+  font-weight: var(--weight-medium);
+  color: var(--Netural-500);
+}
+
+.cell {
+  inline-size: var(--picker-day);
+  block-size: var(--picker-day);
+  padding: 0;
+  text-align: center;
+}
+
+.day {
+  position: relative;
+  inline-size: var(--Spacing-9);
+  block-size: var(--Spacing-9);
+  padding: 0;
+  border: 0;
+  border-radius: var(--Full);
+  background: transparent;
+  font: inherit;
+  font-size: var(--size-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--Text-Primary);
+  cursor: pointer;
+  transition: background-color 120ms ease;
+}
+.day:hover:not(:disabled):not([data-selected]) {
+  background-color: var(--Surface-Teritary);
+}
+.day[data-selected] {
+  background-color: var(--Surface-Brand);
+  color: var(--Text-inverse);
+  font-weight: var(--weight-semibold);
+}
+.day:disabled {
+  color: var(--Text-Disable);
+  cursor: default;
+}
+.day[data-today]:not([data-selected]) {
+  color: var(--Text-Brand);
+  font-weight: var(--weight-semibold);
+  box-shadow: inset 0 0 0 1px var(--Border-Brand);
+}
+
+/* ---- Time step ---- */
+.dayButton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--Gap-xs);
+  align-self: flex-start;
+  margin-inline-start: var(--Padding-L);
+  padding-block: var(--Spacing-1);
+  padding-inline: var(--Spacing-1) var(--Padding-M);
+  border: 0;
+  border-radius: var(--Radius-2_5);
+  background: transparent;
+  font: inherit;
+  font-size: var(--size-sm);
+  font-weight: var(--weight-medium);
+  color: var(--Text-Secondary);
+  cursor: pointer;
+}
+.dayButton:hover {
+  background-color: var(--Surface-Teritary);
+  color: var(--Text-Primary);
+}
+:global([dir='rtl']) .dayButton > svg {
+  transform: scaleX(-1);
+}
+
+.readout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--Gap-MD);
+  padding-block: var(--Spacing-3);
+}
+
+.digits {
+  display: flex;
+  align-items: center;
+  gap: var(--Spacing-1);
+}
+
+.digit {
+  min-inline-size: var(--Spacing-16);
+  padding: var(--Spacing-1) var(--Padding-M);
+  border: 0;
+  border-radius: var(--Radius-3);
+  background-color: var(--Surface-Teritary);
+  font: inherit;
+  font-size: var(--size-xl);
+  line-height: var(--leading-8);
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+  color: var(--Text-Primary);
+  cursor: pointer;
+  transition:
+    background-color 140ms ease,
+    color 140ms ease;
+}
+.digit[aria-pressed='true'] {
+  background-color: var(--Brand-100);
+  color: var(--Text-Brand);
+}
+
+.colon {
+  font-size: var(--size-xl);
+  font-weight: var(--weight-semibold);
+  color: var(--Netural-500);
+}
+
+.meridiems {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--Border-Primary);
+  border-radius: var(--Radius-2_5);
+}
+
+.meridiem {
+  min-inline-size: var(--Spacing-12);
+  padding: var(--Spacing-2) var(--Padding-M);
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: var(--size-sm);
+  font-weight: var(--weight-medium);
+  color: var(--Text-Secondary);
+  cursor: pointer;
+  transition: background-color 140ms ease;
+}
+.meridiem + .meridiem {
+  border-block-start: 1px solid var(--Border-Primary);
+}
+.meridiem:hover:not([aria-pressed='true']) {
+  background-color: var(--Surface-Teritary);
+}
+.meridiem[aria-pressed='true'] {
+  background-color: var(--Brand-100);
+  color: var(--Text-Brand);
+  font-weight: var(--weight-semibold);
+}
+
+/* The round clock. Numbers and the hand are placed in percentages of its width, so it scales as a whole. */
+.face {
+  /* Set from the component: the hand's turn in degrees, 0 pointing at 12. */
+  --angle: 0deg;
+
+  position: relative;
+  inline-size: calc(var(--Spacing-10) * 6);
+  max-inline-size: calc(100% - var(--Padding-XL) * 2);
+  aspect-ratio: 1;
+  margin-inline: auto;
+  margin-block-end: var(--Padding-XL);
+  border-radius: var(--Full);
+  background-color: var(--Surface-Teritary);
+  touch-action: none;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* The blue centre dot where the hand turns. */
+.face::after {
+  content: '';
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  inline-size: var(--Spacing-2);
+  block-size: var(--Spacing-2);
+  margin: calc(var(--Spacing-1) * -1);
+  border-radius: var(--Full);
+  background-color: var(--Surface-Brand);
+}
+
+.hand {
+  --knob: var(--Spacing-10);
+
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  inline-size: 39%;
+  block-size: var(--Spacing-0_5);
+  margin-block-start: calc(var(--Spacing-0_5) / -2);
+  background-color: var(--Surface-Brand);
+  transform-origin: 0 50%;
+  transform: rotate(calc(var(--angle) - 90deg));
+  transition: transform 220ms cubic-bezier(0.3, 0.8, 0.3, 1);
+}
+.face[data-dragging] .hand {
+  transition: none;
+}
+
+/* The round end of the hand, under the selected number. */
+.hand::after {
+  content: '';
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: calc(var(--knob) / -2);
+  inline-size: var(--knob);
+  block-size: var(--knob);
+  margin-block-start: calc(var(--knob) / -2);
+  border-radius: var(--Full);
+  background-color: var(--Surface-Brand);
+}
+
+/* A minute between two numbers has no number under the knob, so the knob gets a small white dot. */
+.hand[data-between]::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 50%;
+  inset-inline-end: calc(var(--Spacing-1) * -1);
+  inline-size: var(--Spacing-1);
+  block-size: var(--Spacing-1);
+  margin-block-start: calc(var(--Spacing-0_5) * -1);
+  border-radius: var(--Full);
+  background-color: var(--Text-inverse);
+}
+
+.mark {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  inline-size: var(--Spacing-10);
+  block-size: var(--Spacing-10);
+  translate: -50% -50%;
+  font-size: var(--size-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--Text-Primary);
+  pointer-events: none;
+}
+.mark[data-selected] {
+  color: var(--Text-inverse);
+  font-weight: var(--weight-semibold);
+}
+
+.face:focus-visible {
+  outline: 2px solid var(--Border-Brand);
+  outline-offset: var(--Spacing-0_5);
+}
+
+/* ---- Footer ---- */
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--Gap-LG);
+  margin-block-start: var(--Spacing-3);
+  padding: var(--Padding-L) var(--Padding-XL);
+  border-block-start: 1px solid var(--Border-Secondary);
+}
+
+.hint {
+  min-inline-size: 0;
+  font-size: var(--size-sm);
+  color: var(--Text-Secondary);
+  overflow-wrap: anywhere;
+}
+
+.buttons {
+  display: flex;
+  gap: var(--Gap-SM);
+  margin-inline-start: auto;
+}
+
+.nav:focus-visible,
+.day:focus-visible,
+.digit:focus-visible,
+.meridiem:focus-visible,
+.dayButton:focus-visible {
+  outline: 2px solid var(--Border-Brand);
+  outline-offset: -2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  .step {
+    animation: none;
+  }
+  .hand {
+    transition: none;
+  }
+}

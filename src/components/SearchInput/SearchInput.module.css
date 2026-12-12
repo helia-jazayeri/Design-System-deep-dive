@@ -1,0 +1,85 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--Gap-xxs);
+  inline-size: 100%;
+}
+
+/* Light fill with a visible border, as the top bar search. */
+.control {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--Gap-SM);
+  block-size: var(--Spacing-10);
+  padding-inline: var(--Padding-L);
+  background-color: var(--Surface-Secondary);
+  border: 1px solid var(--Border-Primary);
+  border-radius: var(--Radius-2_5);
+  transition: border-color 120ms ease;
+}
+
+.control:hover {
+  border-color: var(--Netural-400);
+}
+
+/* Focus (Figma "Stroke"): 2px brand border without shifting layout. */
+.control:focus-within {
+  background-color: var(--Surface-Primary);
+  border-color: var(--Border-Brand);
+  box-shadow: inset 0 0 0 1px var(--Border-Brand);
+}
+
+.input {
+  flex: 1;
+  min-inline-size: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font: inherit;
+  font-size: var(--size-sm);
+  line-height: var(--leading-2);
+  color: var(--Text-Primary);
+  appearance: none;
+}
+
+.input::placeholder {
+  color: var(--Netural-500);
+}
+
+.input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.icon {
+  flex: none;
+  color: var(--Netural-500);
+}
+
+.message {
+  margin: 0;
+  font-size: var(--size-xs);
+  line-height: var(--leading-1);
+  color: var(--Text-warning);
+  overflow-wrap: anywhere;
+}
+
+.root[data-invalid] .control,
+.root[data-invalid] .control:hover {
+  border-color: var(--Border-Secondary);
+}
+.root[data-invalid] .icon,
+.root[data-disabled] .icon {
+  color: var(--Icon-Disable);
+}
+
+.root[data-disabled] .control {
+  border-color: transparent;
+  cursor: not-allowed;
+}
+.root[data-disabled] .input,
+.root[data-disabled] .input::placeholder {
+  color: var(--Text-Disable);
+  cursor: not-allowed;
+}

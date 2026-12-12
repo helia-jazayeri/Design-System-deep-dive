@@ -1,0 +1,229 @@
+.root {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--Gap-XL);
+}
+
+.root[data-layout='stacked'] {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.root[data-layout='stacked'] .ring {
+  align-self: center;
+}
+
+.ring {
+  position: relative;
+  flex: none;
+}
+
+.svg {
+  display: block;
+  transform: rotate(-90deg);
+}
+
+.track {
+  fill: none;
+  stroke: var(--Surface-Teritary);
+}
+
+.arc {
+  fill: none;
+  transition:
+    stroke-width 120ms ease,
+    opacity 120ms ease;
+}
+
+/* A slice that opens something shows the pointing hand, as its legend row does. */
+.arc[data-link] {
+  cursor: pointer;
+}
+
+.arc[data-dim] {
+  opacity: 0.35;
+}
+
+/*
+ * Categorical colours in the same roles as the stat cards. Palette primitives: there are no chart tokens
+ * yet (see docs/redesign-token-changes.md). Every part of a slice (arc, swatch, share bar) reads --slice.
+ */
+[data-slice='0'] {
+  --slice: var(--Brand-800);
+}
+[data-slice='1'] {
+  --slice: var(--Color-emerald-500);
+}
+[data-slice='2'] {
+  --slice: var(--Color-amber-500);
+}
+[data-slice='3'] {
+  --slice: var(--Color-indigo-400);
+}
+[data-slice='4'] {
+  --slice: var(--Color-cyan-500);
+}
+[data-slice='other'] {
+  --slice: var(--Netural-300);
+}
+
+.arc {
+  stroke: var(--slice);
+}
+
+.swatch {
+  flex: none;
+  inline-size: var(--Spacing-3);
+  block-size: var(--Spacing-3);
+  border-radius: var(--xs);
+  background-color: var(--slice);
+}
+
+.center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.centerLabel {
+  font-size: var(--size-xs);
+  line-height: var(--leading-1);
+  color: var(--Netural-500);
+}
+
+/* The hovered slice's name, kept inside the hole of the ring. */
+.centerLabel[data-is-slice] {
+  display: -webkit-box;
+  max-inline-size: 62%;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.centerShare {
+  font-size: var(--size-xs);
+  line-height: var(--leading-1);
+  font-weight: var(--weight-semibold);
+  color: var(--slice);
+}
+.centerShare[data-slice='other'] {
+  color: var(--Netural-500);
+}
+
+.centerValue {
+  font-size: var(--size-xl);
+  line-height: var(--leading-4);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.01em;
+}
+
+.legend {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--Spacing-1);
+  min-inline-size: var(--Spacing-56);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  border-radius: var(--Radius-2_5);
+  cursor: default;
+  transition: background-color 120ms ease;
+}
+
+.item[data-active] {
+  background-color: var(--Surface-Secondary);
+}
+
+.item:focus-visible,
+.row:focus-visible {
+  outline: 2px solid var(--Border-Brand);
+  outline-offset: -2px;
+}
+
+/* Swatch, name and figures on one line, the share bar under them. */
+.row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: var(--Gap-SM);
+  row-gap: var(--Gap-xs);
+  padding: var(--Padding-SM) var(--Padding-M);
+  border-radius: inherit;
+  color: inherit;
+  text-decoration: none;
+}
+
+a.row {
+  cursor: pointer;
+}
+
+a.row:hover .label {
+  color: var(--Text-Brand);
+}
+
+.bar {
+  grid-column: 2 / -1;
+  display: block;
+  block-size: var(--Spacing-1);
+  border-radius: var(--Full);
+  background-color: var(--Surface-Teritary);
+  overflow: hidden;
+}
+
+.barFill {
+  display: block;
+  block-size: 100%;
+  border-radius: var(--Full);
+  background-color: var(--slice);
+}
+
+.text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+.label {
+  overflow: hidden;
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.note {
+  font-size: var(--size-xs);
+  line-height: var(--leading-1);
+  color: var(--Netural-500);
+}
+
+.values {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.value {
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+.share {
+  font-size: var(--size-xs);
+  line-height: var(--leading-1);
+  color: var(--Netural-500);
+  font-variant-numeric: tabular-nums;
+}
+
+[dir='rtl'] .centerValue {
+  letter-spacing: normal;
+}

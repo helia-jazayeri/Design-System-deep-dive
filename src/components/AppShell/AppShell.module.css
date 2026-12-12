@@ -1,0 +1,210 @@
+.shell {
+  display: grid;
+  /* Designed for a 1920px screen: 256px menu, then a page of up to 1600px with 32px gutters. */
+  grid-template-columns: var(--Spacing-64) minmax(0, 1fr);
+  min-block-size: 100vh;
+  background-color: var(--Background-Secondary);
+}
+
+.sidebar {
+  position: sticky;
+  inset-block-start: 0;
+  block-size: 100vh;
+  overflow-y: auto;
+  border-inline-end: 1px solid var(--Border-Secondary);
+  background-color: var(--Surface-Primary);
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+.topbar {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  min-block-size: var(--Spacing-16);
+  padding-inline: var(--Spacing-8);
+  border-block-end: 1px solid var(--Border-Secondary);
+  background-color: var(--Surface-Primary);
+}
+
+.main {
+  flex: 1;
+  min-inline-size: 0;
+  outline: 0;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--Gap-XL);
+  max-inline-size: calc(var(--Spacing-96) * 4 + var(--Spacing-8) * 2);
+  margin-inline: auto;
+  padding: var(--Spacing-8) var(--Spacing-8) var(--Spacing-16);
+}
+
+/*
+ * Sections arrive one after the other, top to bottom: each slides down a few pixels and fades in.
+ * `backwards` (not `both`) so nothing keeps a transform once it has landed; a lingering transform would turn every
+ * section into its own stacking context and let the next card paint over a menu opened in the one above.
+ */
+@keyframes sectionIn {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--Spacing-4) * -1));
+  }
+}
+
+.content > :not(dialog) {
+  animation: sectionIn 460ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  animation-delay: 360ms;
+}
+.content > :nth-child(1) {
+  animation-delay: 0ms;
+}
+.content > :nth-child(2) {
+  animation-delay: 70ms;
+}
+.content > :nth-child(3) {
+  animation-delay: 140ms;
+}
+.content > :nth-child(4) {
+  animation-delay: 210ms;
+}
+.content > :nth-child(5) {
+  animation-delay: 280ms;
+}
+.content > :nth-child(6) {
+  animation-delay: 330ms;
+}
+
+/* Laptops (up to 1440px): tighter gutters so tables keep their columns. */
+@media (max-width: 1440px) {
+  .topbar {
+    padding-inline: var(--Spacing-6);
+  }
+  .content {
+    padding: var(--Spacing-6) var(--Spacing-6) var(--Spacing-12);
+  }
+}
+
+.skip {
+  position: absolute;
+  inset-inline-start: var(--Spacing-2);
+  inset-block-start: var(--Spacing-2);
+  z-index: 60;
+  padding: var(--Padding-SM) var(--Padding-L);
+  border-radius: var(--sm);
+  background-color: var(--Surface-Brand);
+  color: var(--Text-inverse);
+  transform: translateY(-200%);
+}
+.skip:focus {
+  transform: none;
+}
+
+/* The button that opens the menu drawer exists only where the menu is a drawer. */
+.menuButton,
+.scrim {
+  display: none;
+}
+
+.menuButton {
+  flex: none;
+  place-items: center;
+  inline-size: var(--Spacing-10);
+  block-size: var(--Spacing-10);
+  margin-inline-end: var(--Gap-LG);
+  padding: 0;
+  border: 1px solid var(--Border-Primary);
+  border-radius: var(--Radius-2_5);
+  background-color: var(--Surface-Primary);
+  color: var(--Icon-Secondary);
+  cursor: pointer;
+}
+.menuButton:hover {
+  background-color: var(--Surface-Teritary);
+}
+.menuButton:focus-visible {
+  outline: 2px solid var(--Border-Brand);
+  outline-offset: var(--Spacing-0_5);
+}
+
+/* Tablets and phones (under 1100px): the menu is a drawer over the page. */
+@media (max-width: 1100px) {
+  .shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sidebar {
+    --drawer-shadow: 0 8px 24px color-mix(in srgb, var(--Color-black) 8%, transparent);
+
+    position: fixed;
+    inset-block: 0;
+    inset-inline-start: 0;
+    z-index: 50;
+    inline-size: min(var(--Spacing-64), 85vw);
+    block-size: 100dvh;
+    box-shadow: var(--drawer-shadow);
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition:
+      transform 200ms ease,
+      visibility 0s linear 200ms;
+  }
+  /* In right-to-left pages the menu sits at the right edge, so it slides in from the right. */
+  [dir='rtl'] .sidebar {
+    transform: translateX(100%);
+  }
+  .shell[data-menu-open] .sidebar,
+  [dir='rtl'] .shell[data-menu-open] .sidebar {
+    transform: none;
+    visibility: visible;
+    transition:
+      transform 200ms ease,
+      visibility 0s;
+  }
+
+  .scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    background-color: color-mix(in srgb, var(--Netural-950) 24%, transparent);
+  }
+  .shell[data-menu-open] .scrim {
+    display: block;
+  }
+
+  .menuButton {
+    display: grid;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar {
+    transition: none;
+  }
+  .content > :not(dialog) {
+    animation: none;
+  }
+}
+
+/* Phones */
+@media (max-width: 640px) {
+  .topbar {
+    padding-inline: var(--Spacing-4);
+  }
+  .content {
+    padding: var(--Spacing-5) var(--Spacing-4) var(--Spacing-10);
+  }
+}
+
+/* Dark theme: a 24% scrim does not dim a dark page enough to lift the menu drawer. */
+:global(:root[data-theme='dark']) .scrim {
+  background-color: color-mix(in srgb, var(--Color-black) 60%, transparent);
+}

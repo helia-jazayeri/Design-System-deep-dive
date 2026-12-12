@@ -1,0 +1,66 @@
+.pagination {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--Gap-xs);
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--Spacing-9);
+  block-size: var(--Spacing-9);
+  padding: 0;
+  border: 1px solid var(--Border-Primary);
+  border-radius: var(--Radius-2_5);
+  font: inherit;
+  font-size: var(--size-sm);
+  line-height: var(--leading-2);
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+  transition: background-color 120ms ease;
+}
+
+/* "Page 3 of 12" between the arrows of the compact variant. */
+.status {
+  padding-inline: var(--Padding-SM);
+  font-size: var(--size-sm);
+  line-height: var(--leading-2);
+  color: var(--Text-Secondary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Arrow buttons */
+.item[data-kind='nav'] {
+  background-color: var(--Surface-Primary);
+  color: var(--Icon-Secondary);
+}
+.item[data-kind='nav']:hover:not(:disabled) {
+  background-color: var(--Surface-Teritary);
+}
+
+/* Page numbers */
+.item[data-kind='page'] {
+  background-color: var(--Surface-Primary);
+  color: var(--Text-Secondary);
+  font-variant-numeric: tabular-nums;
+}
+.item[data-kind='page']:hover:not([data-active]) {
+  background-color: var(--Surface-Teritary);
+}
+.item[data-active] {
+  border-color: var(--Surface-Brand);
+  background-color: var(--Surface-Brand);
+  color: var(--Text-inverse);
+}
+
+.item:focus-visible {
+  outline: 2px solid var(--Border-Brand);
+  outline-offset: var(--Spacing-0_5);
+}
+
+.item:disabled {
+  cursor: not-allowed;
+  color: var(--Icon-Disable);
+}

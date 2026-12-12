@@ -1,0 +1,72 @@
+/* Inter variable font, the UI font (SIL OFL 1.1, see ./fonts/Inter-OFL.txt).
+   The family name "Inter" is what --Family-sans should say once Figma is updated.
+   Inter has an optical-size axis; browsers pick it from the font size automatically. */
+@font-face {
+  font-family: 'Inter';
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  src: url('./fonts/Inter-VariableFont_opsz-wght.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Inter';
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+  src: url('./fonts/Inter-Italic-VariableFont_opsz-wght.ttf') format('truetype');
+}
+
+/* Geist and Geist Mono variable fonts (SIL OFL 1.1, see ./fonts/OFL.txt).
+   Geist Mono is used for IDs and URLs (--Family-mono). Geist is the fallback before Inter loads. */
+@font-face {
+  font-family: 'Geist';
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  src: url('./fonts/Geist-VariableFont_wght.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Geist';
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+  src: url('./fonts/Geist-Italic-VariableFont_wght.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Geist Mono';
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  src: url('./fonts/GeistMono-VariableFont_wght.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Geist Mono';
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+  src: url('./fonts/GeistMono-Italic-VariableFont_wght.ttf') format('truetype');
+}
+
+/* Dana, the Persian UI font (files from the Figma hand-off, Dana-cdnfonts/). Only Persian text uses it:
+   Inter has no Arabic-script glyphs, so the browser falls back to Dana for those letters and digits. */
+@font-face {
+  font-family: 'Dana';
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url('./fonts/Dana-Regular.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Dana';
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  src: url('./fonts/Dana-Medium.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Dana';
+  font-weight: 600 700;
+  font-style: normal;
+  font-display: swap;
+  src: url('./fonts/Dana-DemiBold.ttf') format('truetype');
+}

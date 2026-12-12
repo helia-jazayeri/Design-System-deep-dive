@@ -1,0 +1,34 @@
+
+.icon {
+  flex-shrink: 0;
+  color: inherit;
+}
+
+/* Always flipped: a left chevron that has to point right (a "next" button in English). */
+.mirrored {
+  transform: scaleX(-1);
+}
+
+/*
+ * Directional icons (data-mirror) point along the reading direction, so they flip in right-to-left pages.
+ * An icon that is already `mirrored` is flipped back, because its meaning is "the other way round" in both directions.
+ */
+[dir='rtl'] .icon[data-mirror] {
+  transform: scaleX(-1);
+}
+[dir='rtl'] .icon[data-mirror].mirrored {
+  transform: none;
+}
+
+/*
+ * The Figma sheet draws some icons duotone. The product shows every icon in one colour,
+ * so the accent layer follows currentColor like the rest of the icon.
+ */
+.secondary {
+  stroke: currentColor;
+}
+
+/* Small ticks and crosses: a heavier line so they stay clear at 14-16px. */
+.icon[data-bold] path {
+  stroke-width: 3;
+}

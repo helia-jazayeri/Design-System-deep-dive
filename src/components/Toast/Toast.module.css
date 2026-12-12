@@ -1,0 +1,93 @@
+.region {
+  position: fixed;
+  inset-block-end: var(--Spacing-6);
+  inset-inline: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--Gap-SM);
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: var(--Gap-MD);
+  max-inline-size: min(100% - var(--Spacing-8), var(--Spacing-96) + var(--Spacing-24));
+  min-block-size: var(--Spacing-14);
+  padding-inline: var(--Padding-XXL) var(--Padding-L);
+  border-radius: var(--Radius-2_5);
+  background-color: var(--Netural-900);
+  color: var(--Text-inverse);
+  font-size: var(--size-lg);
+  font-weight: var(--weight-semibold);
+  box-shadow: 0 12px 32px color-mix(in srgb, var(--Color-black) 32%, transparent);
+  pointer-events: auto;
+  animation: toastIn 360ms cubic-bezier(0.2, 0.9, 0.3, 1.25) both;
+}
+
+/* Success and error toasts are filled with their colour, so a confirmation is hard to miss. */
+.toast[data-tone='success'] {
+  background-color: var(--Color-green-600);
+}
+.toast[data-tone='error'] {
+  background-color: var(--Color-red-600);
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+    scale: 0.94;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    animation: none;
+  }
+}
+
+/* A long message wraps inside the toast, and a word with no spaces breaks instead of widening it. */
+.message {
+  min-inline-size: 0;
+  padding-block: var(--Spacing-2);
+  overflow-wrap: anywhere;
+}
+
+.icon {
+  flex: none;
+}
+
+.toast[data-tone='success'] .icon,
+.toast[data-tone='error'] .icon {
+  color: var(--Text-inverse);
+}
+
+.close {
+  display: grid;
+  place-items: center;
+  inline-size: var(--Spacing-8);
+  block-size: var(--Spacing-8);
+  flex: none;
+  margin-inline-start: var(--Spacing-2);
+  padding: 0;
+  border: 0;
+  border-radius: var(--sm);
+  background: transparent;
+  color: color-mix(in srgb, var(--Text-inverse) 70%, transparent);
+  cursor: pointer;
+}
+.close:hover {
+  color: var(--Text-inverse);
+  background-color: color-mix(in srgb, var(--Text-inverse) 16%, transparent);
+}
+.close:focus-visible {
+  outline: 2px solid var(--Color-blue-300);
+}
