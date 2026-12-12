@@ -27,6 +27,7 @@
 }
 
 .note code {
+  white-space: nowrap;
   padding: 1px var(--Spacing-1_5);
   background: var(--Surface-Teritary);
   border-radius: var(--sm);
@@ -220,6 +221,22 @@
   line-height: var(--leading-1);
 }
 
+/* Token names, values and icon names are code: they read left to right even in a right-to-left page,
+   and sit against the page's start edge (the right in Persian). */
+.tokenName,
+.tokenValue,
+.iconName,
+.note code,
+.sectionTitle code {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+:root[dir='rtl'] .tokenName,
+:root[dir='rtl'] .tokenValue {
+  text-align: end;
+}
+
 .family {
   display: grid;
   grid-template-columns: var(--Spacing-20) repeat(auto-fit, minmax(var(--Spacing-10), 1fr));
@@ -295,7 +312,7 @@
 
 .spacingRow {
   display: grid;
-  grid-template-columns: var(--Spacing-40) var(--Spacing-14) minmax(0, 1fr);
+  grid-template-columns: var(--Spacing-40) var(--Spacing-20) minmax(0, 1fr);
   gap: var(--Gap-LG);
   align-items: center;
 }

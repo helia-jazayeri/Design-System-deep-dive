@@ -59,6 +59,41 @@ describe('the site', () => {
     expect(document.documentElement.dir).toBe('ltr');
   });
 
+  it('translates the site itself, not only the component sheet', async () => {
+    renderSite('/');
+    await userEvent.click(screen.getByRole('button', { name: 'فارسی' }));
+    expect(screen.getByRole('heading', { level: 1, name: 'سیستم طراحی' })).toBeInTheDocument();
+    // In jsdom the menu is a closed drawer; open it to read the links.
+    await userEvent.click(screen.getByRole('button', { name: 'منو' }));
+    expect(screen.getByRole('link', { name: 'نمای کلی' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'راهنمای طراحی' })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { level: 1, name: 'Design system' })).not.toBeInTheDocument();
+    expect(document.title).toContain('نمای کلی');
+    // The menu moves to the other side: the layout itself now runs right to left.
+    expect(screen.getByRole('link', { name: 'نمای کلی' }).closest('[dir]')).toHaveAttribute('dir', 'rtl');
+    await userEvent.click(screen.getByRole('button', { name: 'English' }));
+    expect(screen.getByRole('heading', { level: 1, name: 'Design system' })).toBeInTheDocument();
+  });
+
+  it('has a Persian version of every site page title', async () => {
+    renderSite('/colors');
+    await userEvent.click(screen.getByRole('button', { name: 'فارسی' }));
+    for (const [path, title] of [
+      ['/colors', 'رنگ'],
+      ['/typography', 'تایپوگرافی'],
+      ['/spacing', 'فاصله، گوشه‌ها و عمق'],
+      ['/icons', 'آیکون‌ها'],
+      ['/brand', 'برند'],
+      ['/guide/design', 'راهنمای طراحی'],
+      ['/docs/README', 'مستندات کامپوننت‌ها'],
+    ]) {
+      act(() => {
+        window.location.hash = `#${path}`;
+      });
+      expect(await screen.findByRole('heading', { level: 1, name: title }), path).toBeInTheDocument();
+    }
+  });
+
   it('switches the theme', async () => {
     renderSite('/colors');
     await userEvent.click(screen.getByRole('button', { name: 'Dark' }));

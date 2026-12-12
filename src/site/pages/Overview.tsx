@@ -1,8 +1,10 @@
 import { Icon, Logo, type IconName } from '../../components';
+import { useI18n } from '../../i18n';
 import { icons } from '../../components/Icon/icons';
 import { allTokens } from '../tokens';
 import { componentNames, guides } from '../docs';
 import meta from '../meta.json';
+import { guideKey, useSiteT } from '../messages';
 import { Page, PageSection } from './Page';
 import styles from './Pages.module.css';
 
@@ -12,20 +14,6 @@ interface Tile {
   title: string;
   text: string;
 }
-
-const foundations: Tile[] = [
-  { href: '#/colors', icon: 'dashboard', title: 'Colour', text: 'Semantic roles and the full palette, resolved for the theme you are viewing.' },
-  { href: '#/typography', icon: 'documentDownload', title: 'Typography', text: 'Inter for text, Geist Mono for IDs and URLs, Dana for Persian. The type scale.' },
-  { href: '#/spacing', icon: 'sliders', title: 'Spacing, radius and elevation', text: 'The 4px scale, corner radii, shadows and motion.' },
-  { href: '#/icons', icon: 'search', title: 'Icons', text: 'Every icon in the library. Click one to copy its usage.' },
-  { href: '#/brand', icon: 'badge24', title: 'Brand', text: 'The Paylo mark and wordmark on light, dark and brand backgrounds.' },
-];
-
-const build: Tile[] = [
-  { href: '#/components', icon: 'transfers', title: 'Live components', text: 'Every component and state, running in your theme and language. Switch to Persian to see RTL.' },
-  { href: '#/docs/README', icon: 'receipt', title: 'Component docs', text: 'Props, states, accessibility and RTL notes for each component.' },
-  ...guides.map<Tile>((guide) => ({ href: `#/guide/${guide.slug}`, icon: guide.slug === 'i18n' ? 'share' : 'help', title: guide.title, text: guide.summary })),
-];
 
 function TileLink({ tile }: { tile: Tile }) {
   return (
@@ -40,39 +28,51 @@ function TileLink({ tile }: { tile: Tile }) {
 }
 
 export function Overview() {
+  const t = useSiteT();
+  const { locale } = useI18n();
+  const number = new Intl.NumberFormat(locale);
+  const foundations: Tile[] = [
+    { href: '#/colors', icon: 'dashboard', title: t('nav.colors'), text: t('overview.colorsText') },
+    { href: '#/typography', icon: 'documentDownload', title: t('nav.typography'), text: t('overview.typographyText') },
+    { href: '#/spacing', icon: 'sliders', title: t('overview.spacingTitle'), text: t('overview.spacingText') },
+    { href: '#/icons', icon: 'search', title: t('nav.icons'), text: t('overview.iconsText') },
+    { href: '#/brand', icon: 'badge24', title: t('nav.brand'), text: t('overview.brandText') },
+  ];
+  const build: Tile[] = [
+    { href: '#/components', icon: 'transfers', title: t('nav.live'), text: t('overview.liveText') },
+    { href: '#/docs/README', icon: 'receipt', title: t('overview.docsTitle'), text: t('overview.docsText') },
+    ...guides.map<Tile>((guide) => ({ href: `#/guide/${guide.slug}`, icon: guide.slug === 'i18n' ? 'share' : 'help', title: t(guideKey(guide.slug, 'title')), text: t(guideKey(guide.slug, 'summary')) })),
+  ];
   const colorTokens = allTokens.filter((token) => token.name.startsWith('--Color-')).length;
   return (
-    <Page title="Design system" description="The tokens, components and rules behind the Paylo payment link dashboard.">
+    <Page title={t('overview.title')} description={t('overview.text')}>
       <div className={styles.hero}>
         <div className={styles.heroText}>
           <Logo size={48} />
-          <h2 className={styles.heroTitle}>One system, English and Persian, light and dark.</h2>
-          <p className={styles.heroLead}>
-            Everything on this site is the real code of the product: the same components, the same tokens, the same translations. Use the controls in the top bar to see any page in Persian
-            (right to left) or in the dark theme.
-          </p>
+          <h2 className={styles.heroTitle}>{t('overview.heroTitle')}</h2>
+          <p className={styles.heroLead}>{t('overview.heroLead')}</p>
         </div>
         <dl className={styles.heroFigures}>
           <div className={styles.heroFigure}>
-            <dt>Components</dt>
-            <dd>{componentNames.length}</dd>
+            <dt>{t('overview.components')}</dt>
+            <dd>{number.format(componentNames.length)}</dd>
           </div>
           <div className={styles.heroFigure}>
-            <dt>Icons</dt>
-            <dd>{Object.keys(icons).length}</dd>
+            <dt>{t('overview.icons')}</dt>
+            <dd>{number.format(Object.keys(icons).length)}</dd>
           </div>
           <div className={styles.heroFigure}>
-            <dt>Tokens</dt>
-            <dd>{allTokens.length}</dd>
+            <dt>{t('overview.tokens')}</dt>
+            <dd>{number.format(allTokens.length)}</dd>
           </div>
           <div className={styles.heroFigure}>
-            <dt>Colours</dt>
-            <dd>{colorTokens}</dd>
+            <dt>{t('overview.colours')}</dt>
+            <dd>{number.format(colorTokens)}</dd>
           </div>
         </dl>
       </div>
 
-      <PageSection title="Foundations">
+      <PageSection title={t('overview.foundations')}>
         <div className={styles.grid}>
           {foundations.map((tile) => (
             <TileLink key={tile.href} tile={tile} />
@@ -80,7 +80,7 @@ export function Overview() {
         </div>
       </PageSection>
 
-      <PageSection title="Build with it">
+      <PageSection title={t('overview.build')}>
         <div className={styles.grid}>
           {build.map((tile) => (
             <TileLink key={tile.href} tile={tile} />
@@ -88,7 +88,7 @@ export function Overview() {
         </div>
       </PageSection>
 
-      <p className={styles.sync}>
+      <p className={styles.sync} dir="ltr" lang="en">
         <span>
           Built from the app at commit <code>{meta.commit || 'unknown'}</code>
           {meta.date ? ` (${meta.date})` : ''}.

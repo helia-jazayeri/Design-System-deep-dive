@@ -2,19 +2,22 @@ import { useMemo } from 'react';
 import { useTheme } from '../../theme';
 import { colorFamilies, tokensByPrefix, useResolvedColors } from '../tokens';
 import { useCopy } from '../copy';
+import { useSiteT, type SiteKey } from '../messages';
+import { rich } from '../rich';
 import { Page, PageSection } from './Page';
 import styles from './Pages.module.css';
 
-const SEMANTIC_GROUPS: { title: string; note: string; prefixes: string[] }[] = [
-  { title: 'Surfaces and backgrounds', note: 'What things sit on: the page, a card, a tile inside a card, a hover fill.', prefixes: ['--Background-', '--Surface-'] },
-  { title: 'Text and icons', note: 'Text, icon and disabled colours. Text on a brand fill is always --Text-inverse.', prefixes: ['--Text-', '--Icon-'] },
-  { title: 'Borders and buttons', note: 'Hairlines, field borders, the focus ring and button states.', prefixes: ['--Border-', '--Button-'] },
+const SEMANTIC_GROUPS: { title: SiteKey; note: SiteKey; prefixes: string[] }[] = [
+  { title: 'colors.surfacesTitle', note: 'colors.surfacesNote', prefixes: ['--Background-', '--Surface-'] },
+  { title: 'colors.textTitle', note: 'colors.textNote', prefixes: ['--Text-', '--Icon-'] },
+  { title: 'colors.bordersTitle', note: 'colors.bordersNote', prefixes: ['--Border-', '--Button-'] },
 ];
 
 function Swatch({ name, value }: { name: string; value?: string }) {
   const copy = useCopy();
+  const t = useSiteT();
   return (
-    <button type="button" className={styles.swatch} onClick={() => copy(`var(${name})`, `Copied var(${name})`)} aria-label={`${name}, ${value ?? ''}. Copy`}>
+    <button type="button" className={styles.swatch} onClick={() => copy(`var(${name})`, t('colors.copied', { name }))} aria-label={t('colors.copyAria', { name, value: value ?? '' })}>
       <span className={styles.chip} style={{ background: `var(${name})` }} />
       <span className={styles.tokenName}>{name}</span>
       <span className={styles.tokenValue}>{value ?? ' '}</span>
@@ -24,9 +27,10 @@ function Swatch({ name, value }: { name: string; value?: string }) {
 
 function Step({ name, value }: { name: string; value?: string }) {
   const copy = useCopy();
+  const t = useSiteT();
   const step = name.replace(/^.*-/, '');
   return (
-    <button type="button" className={styles.step} onClick={() => copy(`var(${name})`, `Copied var(${name})`)} aria-label={`${name}, ${value ?? ''}. Copy`} title={`${name}  ${value ?? ''}`}>
+    <button type="button" className={styles.step} onClick={() => copy(`var(${name})`, t('colors.copied', { name }))} aria-label={t('colors.copyAria', { name, value: value ?? '' })} title={`${name}  ${value ?? ''}`}>
       <span className={styles.stepChip} style={{ background: `var(${name})` }} />
       <span className={styles.stepLabel}>{step}</span>
     </button>
@@ -35,6 +39,7 @@ function Step({ name, value }: { name: string; value?: string }) {
 
 export function Colors() {
   const { theme } = useTheme();
+  const t = useSiteT();
   const groups = useMemo(() => SEMANTIC_GROUPS.map((group) => ({ ...group, tokens: tokensByPrefix(...group.prefixes) })), []);
   const brand = useMemo(() => [...tokensByPrefix('--Brand-'), ...tokensByPrefix('--Netural-')], []);
   const families = useMemo(() => colorFamilies(), []);
@@ -45,15 +50,10 @@ export function Colors() {
   const resolved = useResolvedColors(names, theme);
 
   return (
-    <Page title="Colour" description={`Values below are resolved for the ${theme} theme. Switch the theme in the top bar to compare. Click any swatch to copy its variable.`}>
+    <Page title={t('nav.colors')} description={t('colors.description', { theme: t(theme === 'dark' ? 'colors.themeDark' : 'colors.themeLight') })}>
       <PageSection
-        title="Brand and neutral"
-        note={
-          <>
-            Brand blue is the only accent: primary buttons, the active menu pill, selected tabs, the focus ring. <code>--Brand-800</code> is the fill, <code>--Brand-50</code> the tint. The neutral scale
-            (spelled <code>Netural</code> in Figma, and kept that way) carries every grey.
-          </>
-        }
+        title={t('colors.brandTitle')}
+        note={rich(t('colors.brandNote'), { fill: <code>--Brand-800</code>, tint: <code>--Brand-50</code>, spelling: <code>Netural</code> })}
       >
         <div className={styles.swatchGrid}>
           {brand.map((token) => (
@@ -63,7 +63,7 @@ export function Colors() {
       </PageSection>
 
       {groups.map((group) => (
-        <PageSection key={group.title} title={group.title} note={group.note}>
+        <PageSection key={group.title} title={t(group.title)} note={rich(t(group.note), { token: <code>--Text-inverse</code> })}>
           <div className={styles.swatchGrid}>
             {group.tokens.map((token) => (
               <Swatch key={token.name} name={token.name} value={resolved[token.name]} />
@@ -72,10 +72,7 @@ export function Colors() {
         </PageSection>
       ))}
 
-      <PageSection
-        title="Palette"
-        note="The primitive scales from Figma. Components reach for a semantic token first and use a primitive only when no semantic one fits (soft status tints use the 100 step). In the dark theme some steps are re-valued, so these swatches change with it."
-      >
+      <PageSection title={t('colors.paletteTitle')} note={t('colors.paletteNote')}>
         {families.map((family) => (
           <div key={family.family} className={styles.family}>
             <span className={styles.familyName}>{family.family}</span>

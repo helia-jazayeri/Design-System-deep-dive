@@ -4,7 +4,7 @@ The design system site for the **Paylo** payment link dashboard: tokens, foundat
 It is built from the product's real code, so what you see here is what ships:
 
 - **Foundations**: colour (resolved for the current theme), typography, spacing, radius, elevation, motion, icons and the brand mark.
-- **Live components**: every component and state running in the browser, in **English (LTR)** or **Persian (RTL)**, **light** or **dark**.
+- **Live components**: every component and state running in the browser, in **English (LTR)** or **Persian (RTL)**, **light** or **dark**. The whole site follows the language (menu, page text, direction); the site's own text is in `src/site/messages.ts`. The Markdown docs are copied from the app and stay English.
 - **Component docs**: props, states, accessibility and RTL notes for each component, rendered from the app's Markdown.
 - **Guidelines**: the design rules (`DESIGN.md`), app patterns, language and RTL, and the token changes still to be added in Figma.
 

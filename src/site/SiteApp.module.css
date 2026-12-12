@@ -1,5 +1,5 @@
 .layout {
-  /* The site's own text is English and always left to right. Only the component sheet follows the chosen language. */
+  /* The whole site follows the chosen language: text, direction (the menu moves to the right in Persian) and font. */
   font-family: 'Inter', var(--Family-sans), 'Geist', system-ui, sans-serif;
   display: grid;
   grid-template-columns: var(--Spacing-72) minmax(0, 1fr);
@@ -8,6 +8,10 @@
     'top top'
     'nav content';
   min-block-size: 100vh;
+}
+
+.layout:lang(fa) {
+  font-family: 'Dana', var(--Family-sans), 'Inter', 'Geist', system-ui, sans-serif;
 }
 
 .skip {

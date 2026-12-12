@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { useI18n } from '../../i18n';
 import { ComponentSheet } from '../ComponentSheet';
+import { useSiteT } from '../messages';
 import { slugify } from '../Markdown';
 import styles from './Pages.module.css';
 
@@ -11,6 +12,7 @@ import styles from './Pages.module.css';
 export function ComponentsPage() {
   const ref = useRef<HTMLDivElement>(null);
   const { dir, lang } = useI18n();
+  const t = useSiteT();
   const [sections, setSections] = useState<{ id: string; text: string }[]>([]);
 
   useLayoutEffect(() => {
@@ -27,7 +29,7 @@ export function ComponentsPage() {
 
   return (
     <div ref={ref}>
-      <nav className={styles.sheetBar} aria-label="Jump to a component">
+      <nav className={styles.sheetBar} aria-label={t('components.jump')}>
         {sections.map((section) => (
           <button key={section.id} type="button" className={styles.sheetChip} onClick={() => document.getElementById(section.id)?.scrollIntoView({ block: 'start' })}>
             {section.text}
