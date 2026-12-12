@@ -15,6 +15,7 @@ import { messages as pay } from './pay';
 import { messages as refund } from './refund';
 import { messages as settings } from './settings';
 import { messages as settlements } from './settlements';
+import { messages as showcase } from './showcase';
 import { messages as tour } from './tour';
 import { messages as transactions } from './transactions';
 import { messages as ui } from './ui';
@@ -26,11 +27,11 @@ import { messages as ui } from './ui';
 export const messages = {
   en: {
     ...common.en, ...ui.en, ...data.en, ...layout.en, ...errors.en, ...auth.en, ...onboarding.en, ...tour.en, ...settings.en, ...demo.en,
-    ...home.en, ...links.en, ...linkForm.en, ...transactions.en, ...settlements.en, ...checkout.en, ...pay.en, ...refund.en, ...delivery.en,
+    ...home.en, ...links.en, ...linkForm.en, ...transactions.en, ...settlements.en, ...checkout.en, ...pay.en, ...refund.en, ...delivery.en, ...showcase.en,
   },
   fa: {
     ...common.fa, ...ui.fa, ...data.fa, ...layout.fa, ...errors.fa, ...auth.fa, ...onboarding.fa, ...tour.fa, ...settings.fa, ...demo.fa,
-    ...home.fa, ...links.fa, ...linkForm.fa, ...transactions.fa, ...settlements.fa, ...checkout.fa, ...pay.fa, ...refund.fa, ...delivery.fa,
+    ...home.fa, ...links.fa, ...linkForm.fa, ...transactions.fa, ...settlements.fa, ...checkout.fa, ...pay.fa, ...refund.fa, ...delivery.fa, ...showcase.fa,
   },
 } as Record<'en' | 'fa', Record<MessageKey, Message>>;
 
@@ -53,4 +54,5 @@ export type MessageKey =
   | keyof typeof checkout.en
   | keyof typeof pay.en
   | keyof typeof refund.en
-  | keyof typeof delivery.en;
+  | keyof typeof delivery.en
+  | keyof typeof showcase.en;

@@ -52,7 +52,11 @@ for (const [from, to] of copies) {
 // The component sheet is the app's showcase file. Point its imports at this site's folders.
 const sheet = join(here, 'src/site/ComponentSheet.tsx');
 let text = readFileSync(sheet, 'utf8');
-text = text.replaceAll("from './components'", "from '../components'").replaceAll("from './components/Icon/icons'", "from '../components/Icon/icons'").replaceAll("from './App.module.css'", "from './ComponentSheet.module.css'");
+text = text
+  .replaceAll("from './components'", "from '../components'")
+  .replaceAll("from './components/Icon/icons'", "from '../components/Icon/icons'")
+  .replaceAll("from './i18n'", "from '../i18n'")
+  .replaceAll("from './App.module.css'", "from './ComponentSheet.module.css'");
 text = text.replace('export function App()', 'export function ComponentSheet()');
 writeFileSync(sheet, text);
 

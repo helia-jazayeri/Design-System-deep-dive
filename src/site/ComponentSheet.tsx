@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import {
   Badge,
   BarChart,
@@ -36,6 +36,7 @@ import {
   type TableColumn,
 } from '../components';
 import { icons } from '../components/Icon/icons';
+import { useI18n, type MessageKey } from '../i18n';
 import styles from './ComponentSheet.module.css';
 
 /**
@@ -43,76 +44,26 @@ import styles from './ComponentSheet.module.css';
  * plus the components added for the 2026 redesign. AppShell is the layout of every merchant page.
  */
 
-const sidebarItems: SidebarItem[] = [
-  { id: 'home', label: 'Home', icon: 'home' },
-  { id: 'links', label: 'Payment links', icon: 'link', count: '12' },
-  { id: 'transactions', label: 'Transactions', icon: 'arrowsSwap', badge: '3 new' },
-  { id: 'settlements', label: 'Settlements', icon: 'bank' },
-];
-
-const currency = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
-const currencyWhole = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
-const shortDate = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-const count = new Intl.NumberFormat('en-US');
-
-const chartValues = [180, 240, 265, 210, 300, 355, 290, 205, 260, 612, 280, 330, 395, 340];
-const chartCompare = [170, 210, 250, 230, 260, 300, 280, 190, 240, 270, 250, 300, 340, 310];
-const chartLabels = chartValues.map((_, index) => `Nov ${index + 1}`);
+type StatusKey = 'notOpened' | 'opened' | 'paid' | 'expired';
 
 interface LinkRow {
   id: number;
   title: string;
   customer: string;
   amount: number;
-  status: 'notOpened' | 'opened' | 'paid' | 'expired';
+  status: StatusKey;
   createdAt: Date;
 }
 
-const statusLabel: Record<LinkRow['status'], { text: string; tone: 'success' | 'warning' | 'neutral'; icon: IconName }> = {
-  notOpened: { text: 'Not opened', tone: 'neutral', icon: 'check' },
-  opened: { text: 'Opened', tone: 'warning', icon: 'checkDouble' },
-  paid: { text: 'Paid', tone: 'success', icon: 'check' },
-  expired: { text: 'Expired', tone: 'neutral', icon: 'timer' },
+const statusStyle: Record<StatusKey, { label: MessageKey; tone: 'success' | 'warning' | 'neutral'; icon: IconName }> = {
+  notOpened: { label: 'showcase.common.notOpened', tone: 'neutral', icon: 'check' },
+  opened: { label: 'showcase.common.opened', tone: 'warning', icon: 'checkDouble' },
+  paid: { label: 'showcase.common.paid', tone: 'success', icon: 'check' },
+  expired: { label: 'showcase.common.expired', tone: 'neutral', icon: 'timer' },
 };
 
-const rows: LinkRow[] = [
-  { id: 1, title: 'Running shoes, size 42', customer: 'Mina R.', amount: 129, status: 'paid', createdAt: new Date(2026, 10, 26) },
-  { id: 2, title: 'Cake order, Saturday pickup', customer: 'Arash K.', amount: 64, status: 'opened', createdAt: new Date(2026, 10, 26) },
-  { id: 3, title: 'Tutoring, 4 sessions', customer: 'Sara M.', amount: 160, status: 'notOpened', createdAt: new Date(2026, 10, 26) },
-  { id: 4, title: 'Yoga class pack, 10 visits', customer: 'Elena V.', amount: 120, status: 'expired', createdAt: new Date(2026, 10, 17) },
-];
-
-const columns: TableColumn<LinkRow>[] = [
-  {
-    key: 'title',
-    header: 'Link',
-    cell: (row) => (
-      <span className={styles.stack}>
-        <strong>{row.title}</strong>
-        <span className={styles.caption}>{row.customer}</span>
-      </span>
-    ),
-  },
-  {
-    key: 'status',
-    header: 'Status',
-    width: 'var(--Spacing-36)',
-    cell: (row) => (
-      <Badge tone={statusLabel[row.status].tone} icon={statusLabel[row.status].icon}>
-        {statusLabel[row.status].text}
-      </Badge>
-    ),
-  },
-  { key: 'createdAt', header: 'Created', width: 'var(--Spacing-36)', cell: (row) => shortDate.format(row.createdAt) },
-  { key: 'amount', header: 'Amount', align: 'end', width: 'var(--Spacing-28)', cell: (row) => currency.format(row.amount) },
-  {
-    key: 'actions',
-    header: <span className={styles.visuallyHidden}>Actions</span>,
-    align: 'end',
-    width: 'var(--Spacing-20)',
-    cell: () => <Button variant="ghost" shape="icon" size="sm" icon="copy" aria-label="Copy link" />,
-  },
-];
+const chartValues = [180, 240, 265, 210, 300, 355, 290, 205, 260, 612, 280, 330, 395, 340];
+const chartCompare = [170, 210, 250, 230, 260, 300, 280, 190, 240, 270, 250, 300, 340, 310];
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -123,9 +74,9 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
-function DateTimePickerDemo() {
+function DateTimePickerDemo({ label }: { label: string }) {
   const [value, setValue] = useState('');
-  return <DateTimePicker label="Delivery time" value={value} onChange={setValue} min={new Date(2026, 10, 27)} today={new Date(2026, 10, 27)} />;
+  return <DateTimePicker label={label} value={value} onChange={setValue} min={new Date(2026, 10, 27)} today={new Date(2026, 10, 27)} />;
 }
 
 export function ComponentSheet() {
@@ -141,19 +92,88 @@ export function ComponentSheet() {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const toast = useToast();
+  const { t, locale } = useI18n();
+
+  // The sheet shows sample data in dollars, written the way the chosen language writes numbers and dates.
+  const { currency, currencyWhole, shortDate, count, percent, percentOne, compact, weekday, day, dateTime } = useMemo(
+    () => ({
+      currency: new Intl.NumberFormat(locale, { style: 'currency', currency: 'USD' }),
+      currencyWhole: new Intl.NumberFormat(locale, { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }),
+      shortDate: new Intl.DateTimeFormat(locale, { month: 'short', day: 'numeric', year: 'numeric' }),
+      count: new Intl.NumberFormat(locale),
+      percent: new Intl.NumberFormat(locale, { style: 'percent' }),
+      percentOne: new Intl.NumberFormat(locale, { style: 'percent', maximumFractionDigits: 1 }),
+      compact: new Intl.NumberFormat(locale, { notation: 'compact', maximumFractionDigits: 1 }),
+      weekday: new Intl.DateTimeFormat(locale, { weekday: 'short' }),
+      day: new Intl.DateTimeFormat(locale, { month: 'short', day: 'numeric' }),
+      dateTime: new Intl.DateTimeFormat(locale, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }),
+    }),
+    [locale],
+  );
+  const nov = (date: number) => day.format(new Date(2026, 10, date));
+  // 2026-11-02 is a Monday.
+  const weekdays = Array.from({ length: 7 }, (_, index) => weekday.format(new Date(2026, 10, 2 + index)));
+  const chartLabels = chartValues.map((_, index) => nov(index + 1));
+
+  const sidebarItems: SidebarItem[] = [
+    { id: 'home', label: t('showcase.sidebar.home'), icon: 'home' },
+    { id: 'links', label: t('showcase.common.paymentLinks'), icon: 'link', count: count.format(12) },
+    { id: 'transactions', label: t('showcase.sidebar.transactions'), icon: 'arrowsSwap', badge: t('showcase.sidebar.new') },
+    { id: 'settlements', label: t('showcase.sidebar.settlements'), icon: 'bank' },
+  ];
+
+  const rows: LinkRow[] = [
+    { id: 1, title: t('showcase.row.shoes'), customer: t('showcase.row.mina'), amount: 129, status: 'paid', createdAt: new Date(2026, 10, 26) },
+    { id: 2, title: t('showcase.row.cake'), customer: t('showcase.row.arash'), amount: 64, status: 'opened', createdAt: new Date(2026, 10, 26) },
+    { id: 3, title: t('showcase.row.tutoring'), customer: t('showcase.row.sara'), amount: 160, status: 'notOpened', createdAt: new Date(2026, 10, 26) },
+    { id: 4, title: t('showcase.row.yoga'), customer: t('showcase.row.elena'), amount: 120, status: 'expired', createdAt: new Date(2026, 10, 17) },
+  ];
+
+  const columns: TableColumn<LinkRow>[] = [
+    {
+      key: 'title',
+      header: t('showcase.table.link'),
+      cell: (row) => (
+        <span className={styles.stack}>
+          <strong>{row.title}</strong>
+          <span className={styles.caption}>{row.customer}</span>
+        </span>
+      ),
+    },
+    {
+      key: 'status',
+      header: t('showcase.table.status'),
+      width: 'var(--Spacing-36)',
+      cell: (row) => (
+        <Badge tone={statusStyle[row.status].tone} icon={statusStyle[row.status].icon}>
+          {t(statusStyle[row.status].label)}
+        </Badge>
+      ),
+    },
+    { key: 'createdAt', header: t('showcase.table.created'), width: 'var(--Spacing-36)', cell: (row) => shortDate.format(row.createdAt) },
+    { key: 'amount', header: t('showcase.table.amount'), align: 'end', width: 'var(--Spacing-28)', cell: (row) => currency.format(row.amount) },
+    {
+      key: 'actions',
+      header: <span className={styles.visuallyHidden}>{t('showcase.table.actions')}</span>,
+      align: 'end',
+      width: 'var(--Spacing-20)',
+      cell: () => <Button variant="ghost" shape="icon" size="sm" icon="copy" aria-label={t('showcase.common.copyLink')} />,
+    },
+  ];
 
   return (
     <main className={styles.page}>
-      <Section title="Header">
+
+      <Section title={t('showcase.section.header')}>
         <Header
-          title="Payment links"
-          description="12 links are out now. $1,436.00 is waiting to be paid"
-          searchProps={{ 'aria-label': 'Search' }}
-          actions={<Button icon="plus">Create link</Button>}
+          title={t('showcase.common.paymentLinks')}
+          description={t('showcase.header.description', { amount: currency.format(1436) })}
+          searchProps={{ 'aria-label': t('showcase.common.search') }}
+          actions={<Button icon="plus">{t('showcase.common.createLink')}</Button>}
         />
       </Section>
 
-      <Section title="Button">
+      <Section title={t('showcase.section.button')}>
         <div className={styles.grid}>
           {(['filled', 'outlined'] as const).map((variant) =>
             (['sm', 'md', 'lg'] as const).map((size) => (
@@ -163,13 +183,13 @@ export function ComponentSheet() {
                 </span>
                 <div className={styles.stack}>
                   <Button variant={variant} size={size}>
-                    Confirm
+                    {t('showcase.common.confirm')}
                   </Button>
                   <Button variant={variant} size={size} icon="plus">
-                    Confirm
+                    {t('showcase.common.confirm')}
                   </Button>
                   <Button variant={variant} size={size} disabled>
-                    Confirm
+                    {t('showcase.common.confirm')}
                   </Button>
                 </div>
               </div>
@@ -178,9 +198,9 @@ export function ComponentSheet() {
           <div className={styles.cell}>
             <span className={styles.caption}>secondary</span>
             <div className={styles.stack}>
-              <Button color="secondary">Confirm</Button>
+              <Button color="secondary">{t('showcase.common.confirm')}</Button>
               <Button color="secondary" variant="outlined">
-                Remind
+                {t('showcase.button.remind')}
               </Button>
             </div>
           </div>
@@ -188,364 +208,370 @@ export function ComponentSheet() {
             <span className={styles.caption}>ghost</span>
             <div className={styles.stack}>
               <Button variant="ghost" icon="copy">
-                Copy link
+                {t('showcase.common.copyLink')}
               </Button>
               <Button variant="ghost" color="secondary">
-                Remove
+                {t('showcase.button.remove')}
               </Button>
             </div>
           </div>
           <div className={styles.cell}>
             <span className={styles.caption}>fab / icon</span>
             <div className={styles.row}>
-              <Button shape="fab" icon="plus" aria-label="Create link" />
-              <Button shape="fab" icon="bell" variant="outlined" aria-label="Notifications" />
-              <Button shape="icon" size="sm" variant="outlined" color="secondary" icon="filter" aria-label="Filter" />
-              <Button shape="icon" size="sm" variant="ghost" icon="more" aria-label="More actions" />
+              <Button shape="fab" icon="plus" aria-label={t('showcase.common.createLink')} />
+              <Button shape="fab" icon="bell" variant="outlined" aria-label={t('showcase.button.notifications')} />
+              <Button shape="icon" size="sm" variant="outlined" color="secondary" icon="filter" aria-label={t('showcase.button.filter')} />
+              <Button shape="icon" size="sm" variant="ghost" icon="more" aria-label={t('showcase.button.more')} />
             </div>
           </div>
         </div>
       </Section>
 
-      <Section title="Input">
+      <Section title={t('showcase.section.input')}>
         <div className={styles.fields}>
-          <Input label="Title" placeholder="Running shoes, size 42" />
-          <Input label="Amount" prefix="$" suffix="USD" placeholder="0.00" />
-          <Input label="Customer name" isOptional placeholder="Mina R." />
-          <Input label="Amount" prefix="$" suffix="USD" defaultValue="0" isInvalid helperText="Enter an amount above $0" />
-          <Input label="Disabled" placeholder="Not editable" disabled />
-          <Input label="With icon" icon="clock" helperText="Helper text goes here." />
+          <Input label={t('showcase.input.title')} placeholder={t('showcase.input.titlePlaceholder')} />
+          <Input label={t('showcase.input.amount')} prefix="$" suffix="USD" placeholder="0.00" />
+          <Input label={t('showcase.input.customer')} isOptional placeholder={t('showcase.input.customerPlaceholder')} />
+          <Input label={t('showcase.input.amount')} prefix="$" suffix="USD" defaultValue="0" isInvalid helperText={t('showcase.input.amountError', { amount: currencyWhole.format(0) })} />
+          <Input label={t('showcase.input.disabled')} placeholder={t('showcase.input.disabledPlaceholder')} disabled />
+          <Input label={t('showcase.input.withIcon')} icon="clock" helperText={t('showcase.input.helper')} />
         </div>
       </Section>
 
-      <Section title="Select / Textarea">
+      <Section title={t('showcase.section.select')}>
         <div className={styles.fields}>
           <Select
-            label="Expires after"
+            label={t('showcase.select.expires')}
             defaultValue="7"
             options={[
-              { value: '1', label: '1 day' },
-              { value: '7', label: '7 days' },
-              { value: '30', label: '30 days' },
+              { value: '1', label: t('showcase.common.days1') },
+              { value: '7', label: t('showcase.common.days7') },
+              { value: '30', label: t('showcase.common.days30') },
             ]}
           />
-          <Select label="With helper" helperText="Customers can't pay after this." options={[{ value: '7', label: '7 days' }]} />
-          <Textarea label="Note for the customer" isOptional placeholder="Ships tomorrow morning if you pay today." />
-          <Textarea label="Invalid" isInvalid helperText="Keep it under 200 characters." defaultValue="Too long" />
+          <Select label={t('showcase.select.withHelper')} helperText={t('showcase.select.helper')} options={[{ value: '7', label: t('showcase.common.days7') }]} />
+          <Textarea label={t('showcase.select.note')} isOptional placeholder={t('showcase.select.notePlaceholder')} />
+          <Textarea label={t('showcase.select.invalid')} isInvalid helperText={t('showcase.select.invalidHelper')} defaultValue={t('showcase.select.invalidValue')} />
         </div>
       </Section>
 
-      <Section title="Search input">
+      <Section title={t('showcase.section.search')}>
         <div className={styles.fields}>
-          <SearchInput aria-label="Search" />
-          <SearchInput aria-label="Search" defaultValue="Bag" />
+          <SearchInput aria-label={t('showcase.common.search')} />
+          <SearchInput aria-label={t('showcase.common.search')} defaultValue={t('showcase.search.value')} />
           <SearchInput
-            aria-label="Search with suggestions"
-            placeholder="Try a name"
+            aria-label={t('showcase.search.withSuggestions')}
+            placeholder={t('showcase.search.tryName')}
             suggestions={[
-              { id: "a", label: "Mina R.", icon: "user" },
-              { id: "b", label: "Leo P.", icon: "user" },
-              { id: "c", label: "Running shoes, size 42", icon: "link" },
+              { id: 'a', label: t('showcase.row.mina'), icon: 'user' },
+              { id: 'b', label: t('showcase.person.leo'), icon: 'user' },
+              { id: 'c', label: t('showcase.row.shoes'), icon: 'link' },
             ]}
           />
-          <SearchInput aria-label="Search" isInvalid message="No results found" />
-          <SearchInput aria-label="Search" disabled />
+          <SearchInput aria-label={t('showcase.common.search')} isInvalid message={t('showcase.search.empty')} />
+          <SearchInput aria-label={t('showcase.common.search')} disabled />
         </div>
       </Section>
 
-      <Section title="Toggle">
+      <Section title={t('showcase.section.toggle')}>
         <div className={styles.toggleGrid}>
-          <Switch aria-label="Switch" />
-          <Switch aria-label="Switch" defaultChecked />
-          <Switch aria-label="Switch" disabled />
-          <Switch aria-label="Switch" disabled defaultChecked />
-          <Switch label="Label" />
-          <Switch label="Label" defaultChecked />
-          <Switch label="Label" disabled />
-          <Switch label="Label" disabled defaultChecked />
-          <Radio name="a" label="Label" />
-          <Radio name="b" label="Label" defaultChecked />
-          <Radio name="c" label="Label" disabled />
-          <Radio name="d" label="Label" disabled defaultChecked />
-          <Checkbox label="Label" />
-          <Checkbox label="Label" defaultChecked />
-          <Checkbox label="Label" disabled />
-          <Checkbox label="Label" disabled defaultChecked />
+          <Switch aria-label={t('showcase.toggle.switch')} />
+          <Switch aria-label={t('showcase.toggle.switch')} defaultChecked />
+          <Switch aria-label={t('showcase.toggle.switch')} disabled />
+          <Switch aria-label={t('showcase.toggle.switch')} disabled defaultChecked />
+          <Switch label={t('showcase.common.label')} />
+          <Switch label={t('showcase.common.label')} defaultChecked />
+          <Switch label={t('showcase.common.label')} disabled />
+          <Switch label={t('showcase.common.label')} disabled defaultChecked />
+          <Radio name="a" label={t('showcase.common.label')} />
+          <Radio name="b" label={t('showcase.common.label')} defaultChecked />
+          <Radio name="c" label={t('showcase.common.label')} disabled />
+          <Radio name="d" label={t('showcase.common.label')} disabled defaultChecked />
+          <Checkbox label={t('showcase.common.label')} />
+          <Checkbox label={t('showcase.common.label')} defaultChecked />
+          <Checkbox label={t('showcase.common.label')} disabled />
+          <Checkbox label={t('showcase.common.label')} disabled defaultChecked />
         </div>
         <div className={styles.fields}>
-          <Radio variant="card" name="kind" value="single" label="One customer" description="Closes after one payment" checked={kind === 'single'} onChange={() => setKind('single')} />
-          <Radio variant="card" name="kind" value="reusable" label="Anyone with the link" description="For things you sell often" checked={kind === 'reusable'} onChange={() => setKind('reusable')} />
-          <Checkbox label="Ask for a phone number" description="So you can reach them about delivery" defaultChecked />
-          <Checkbox label="Link expires" checked={expires} onChange={(event) => setExpires(event.target.checked)}>
+          <Radio variant="card" name="kind" value="single" label={t('showcase.toggle.single')} description={t('showcase.toggle.singleHint')} checked={kind === 'single'} onChange={() => setKind('single')} />
+          <Radio variant="card" name="kind" value="reusable" label={t('showcase.toggle.reusable')} description={t('showcase.toggle.reusableHint')} checked={kind === 'reusable'} onChange={() => setKind('reusable')} />
+          <Checkbox label={t('showcase.toggle.phone')} description={t('showcase.toggle.phoneHint')} defaultChecked />
+          <Checkbox label={t('showcase.toggle.expires')} checked={expires} onChange={(event) => setExpires(event.target.checked)}>
             <Select
-              aria-label="Expires after"
+              aria-label={t('showcase.select.expires')}
               options={[
-                { value: '7', label: '7 days' },
-                { value: '30', label: '30 days' },
+                { value: '7', label: t('showcase.common.days7') },
+                { value: '30', label: t('showcase.common.days30') },
               ]}
             />
           </Checkbox>
         </div>
       </Section>
 
-      <Section title="Badge">
+      <Section title={t('showcase.section.badge')}>
         <div className={styles.row}>
           <Badge tone="success" icon="check">
-            Paid
+            {t('showcase.common.paid')}
           </Badge>
           <Badge tone="warning" icon="checkDouble">
-            Opened
+            {t('showcase.common.opened')}
           </Badge>
           <Badge tone="neutral" icon="check">
-            Not opened
+            {t('showcase.common.notOpened')}
           </Badge>
           <Badge tone="brand" icon="link">
-            Reusable
+            {t('showcase.badge.reusable')}
           </Badge>
           <Badge tone="error" icon="alertCircle">
-            Failed
+            {t('showcase.common.failed')}
           </Badge>
-          <Badge tone="info">Demo</Badge>
+          <Badge tone="info">{t('showcase.badge.demo')}</Badge>
         </div>
       </Section>
 
-      <Section title="Tabs / Segmented control">
+      <Section title={t('showcase.section.tabs')}>
         <div className={styles.stack}>
           <Tabs
-            label="Link status"
+            label={t('showcase.tabs.label')}
             items={[
-              { id: 'all', label: 'All', count: '65' },
-              { id: 'opened', label: 'Opened', count: '5', tone: 'warning' },
-              { id: 'paid', label: 'Paid', count: '48', tone: 'success' },
+              { id: 'all', label: t('showcase.tabs.all'), count: count.format(65) },
+              { id: 'opened', label: t('showcase.common.opened'), count: count.format(5), tone: 'warning' },
+              { id: 'paid', label: t('showcase.common.paid'), count: count.format(48), tone: 'success' },
             ]}
             value={tab}
             onChange={setTab}
           />
           <div className={styles.row}>
             <SegmentedControl
-              label="Chart period"
+              label={t('showcase.tabs.period')}
               value={period}
               onChange={setPeriod}
               options={[
-                { value: 'daily', label: 'Daily' },
-                { value: 'weekly', label: 'Weekly' },
-                { value: 'monthly', label: 'Monthly' },
+                { value: 'daily', label: t('showcase.tabs.daily') },
+                { value: 'weekly', label: t('showcase.tabs.weekly') },
+                { value: 'monthly', label: t('showcase.tabs.monthly') },
               ]}
             />
             <SegmentedControl
-              label="Preview size"
+              label={t('showcase.tabs.size')}
               value={device}
               onChange={setDevice}
               options={[
-                { value: 'phone', label: 'Phone', icon: 'phone', isIconOnly: true },
-                { value: 'desktop', label: 'Desktop', icon: 'monitor', isIconOnly: true },
+                { value: 'phone', label: t('showcase.tabs.phone'), icon: 'phone', isIconOnly: true },
+                { value: 'desktop', label: t('showcase.tabs.desktop'), icon: 'monitor', isIconOnly: true },
               ]}
             />
           </div>
         </div>
       </Section>
 
-      <Section title="Stat">
+      <Section title={t('showcase.section.stat')}>
         <StatGroup>
           <Stat
             tone="blue"
             icon="cash"
-            label="Collected"
+            label={t('showcase.stat.collected')}
             value={currency.format(8240.5)}
             chip={
               <>
                 <Icon name="arrowUp" size={14} />
-                12%
+                {percent.format(0.12)}
               </>
             }
-            detail="vs October"
+            detail={t('showcase.stat.vsOctober')}
           />
-          <Stat tone="green" icon="checkCircle" label="Payments" value={count.format(64)} chip="3 failed tries" detail="2 paid later" />
-          <Stat tone="amber" icon="hourglass" label="Waiting to be paid" value={currency.format(1849)} chip="12 links" detail="out now" />
-          <Stat tone="indigo" icon="bank" label="Next payout" value={currency.format(1180)} chip="Arrives tomorrow" />
+          <Stat tone="green" icon="checkCircle" label={t('showcase.stat.payments')} value={count.format(64)} chip={t('showcase.stat.failedTries')} detail={t('showcase.stat.paidLater')} />
+          <Stat tone="amber" icon="hourglass" label={t('showcase.stat.waiting')} value={currency.format(1849)} chip={t('showcase.stat.linksCount')} detail={t('showcase.stat.outNow')} />
+          <Stat tone="indigo" icon="bank" label={t('showcase.stat.nextPayout')} value={currency.format(1180)} chip={t('showcase.stat.arrivesTomorrow')} />
         </StatGroup>
         <StatGroup>
-          <Stat variant="soft" tone="green" icon="checkCircle" label="Paid out in November" value={currency.format(8912.1)} chip="26 payouts" detail="Soft variant, for pages other than the dashboard" />
-          <Stat variant="soft" tone="amber" icon="receipt" label="Fees this month" value={currency.format(238.41)} chip="2.5% of sales" />
-          <Stat variant="soft" tone="indigo" icon="calendar" label="Average payout" value={currency.format(342.77)} chip="One a day" />
-          <Stat variant="soft" tone="blue" icon="bank" label="Paid out in total" value={currency.format(52310)} chip="161 payouts" />
+          <Stat variant="soft" tone="green" icon="checkCircle" label={t('showcase.stat.paidOutNov')} value={currency.format(8912.1)} chip={t('showcase.stat.payouts26')} detail={t('showcase.stat.softHint')} />
+          <Stat variant="soft" tone="amber" icon="receipt" label={t('showcase.stat.fees')} value={currency.format(238.41)} chip={t('showcase.stat.ofSales')} />
+          <Stat variant="soft" tone="indigo" icon="calendar" label={t('showcase.stat.avgPayout')} value={currency.format(342.77)} chip={t('showcase.stat.oneADay')} />
+          <Stat variant="soft" tone="blue" icon="bank" label={t('showcase.stat.paidOutTotal')} value={currency.format(52310)} chip={t('showcase.stat.payouts161')} />
         </StatGroup>
         <StatGroup>
-          <Stat label="Collected" value={currency.format(8240.5)} detail="Plain tone, for numbers inside a card" />
-          <Stat label="Payments" value={count.format(64)} detail="3 failed tries, 2 paid later" />
+          <Stat label={t('showcase.stat.collected')} value={currency.format(8240.5)} detail={t('showcase.stat.plainHint')} />
+          <Stat label={t('showcase.stat.payments')} value={count.format(64)} detail={t('showcase.stat.failedAndLater')} />
         </StatGroup>
       </Section>
 
-      <Section title="Stat, metric variant">
+      <Section title={t('showcase.section.statMetric')}>
         <StatGroup>
           <Stat
             variant="metric"
             tone="blue"
             icon="link"
-            label="Total links created"
+            label={t('showcase.metric.totalLinks')}
             value={count.format(124)}
             trend={
               <>
                 <Icon name="arrowUp" size={14} />
-                +12%
+                +{percent.format(0.12)}
               </>
             }
-            detail="46 paid • 68 waiting • 10 other"
+            detail={t('showcase.metric.linksDetail')}
           />
           <Stat
             variant="metric"
             tone="green"
             icon="cash"
-            label="Total collected"
+            label={t('showcase.metric.totalCollected')}
             value={currency.format(48292)}
             trend={
               <>
                 <Icon name="arrowUp" size={14} />
-                +24%
+                +{percent.format(0.24)}
               </>
             }
-            detail="3,410 payments"
-            aside="Avg $141.61"
+            detail={t('showcase.metric.paymentsDetail', { count: 3410 })}
+            aside={t('showcase.metric.avg', { amount: currency.format(141.61) })}
           />
-          <Stat variant="metric" tone="amber" icon="chartLine" label="Average conversion" value="4.8%" trend="−0.6 pts" trendTone="error" detail="Paid in 4 h, typically" aside="70 of 87 sent" />
-          <Stat variant="metric" tone="neutral" icon="eye" label="Link views" value="94.2k" unit="30 days" detail="62% mobile" aside="38% desktop" />
+          <Stat variant="metric" tone="amber" icon="chartLine" label={t('showcase.metric.conversion')} value={percentOne.format(0.048)} trend={'−' + percentOne.format(0.006)} trendTone="error" detail={t('showcase.metric.conversionDetail')} aside={t('showcase.metric.conversionAside')} />
+          <Stat variant="metric" tone="neutral" icon="eye" label={t('showcase.metric.views')} value={compact.format(94200)} unit={t('showcase.metric.days30')} detail={t('showcase.metric.mobile')} aside={t('showcase.metric.desktop')} />
         </StatGroup>
       </Section>
 
-      <Section title="Date range picker">
+      <Section title={t('showcase.section.dateRange')}>
         <DateRangePicker
           autoFocus={false}
           min={new Date(2026, 8, 14)}
           max={new Date(2026, 10, 27)}
           today={new Date(2026, 10, 27)}
           presets={[
-            { label: 'Last 7 days', from: new Date(2026, 10, 21), to: new Date(2026, 10, 27) },
-            { label: 'Last 30 days', from: new Date(2026, 9, 29), to: new Date(2026, 10, 27) },
+            { label: t('showcase.range.last7'), from: new Date(2026, 10, 21), to: new Date(2026, 10, 27) },
+            { label: t('showcase.range.last30'), from: new Date(2026, 9, 29), to: new Date(2026, 10, 27) },
           ]}
           onApply={() => undefined}
           onCancel={() => undefined}
         />
       </Section>
 
-      <Section title="Date and time picker">
-        <DateTimePickerDemo />
+      <Section title={t('showcase.section.dateTime')}>
+        <DateTimePickerDemo label={t('showcase.dateTime.label')} />
       </Section>
 
-      <Section title="Bar chart">
+      <Section title={t('showcase.section.bar')}>
         <BarChart
-          labels={['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']}
-          barLabel="Money collected"
+          labels={weekdays}
+          barLabel={t('showcase.bar.collected')}
           values={[420, 380, 510, 260, 470, 690, 540]}
           formatValue={(value) => currency.format(value)}
-          line={{ label: 'Payments', values: [6, 5, 7, 3, 6, 11, 8], formatValue: (value) => count.format(value) }}
+          line={{ label: t('showcase.bar.payments'), values: [6, 5, 7, 3, 6, 11, 8], formatValue: (value) => count.format(value) }}
           highlightIndex={5}
           height={220}
-          summary="Sample data: money and payments per weekday."
+          summary={t('showcase.bar.summary')}
         />
       </Section>
 
-      <Section title="Donut chart">
+      <Section title={t('showcase.section.donut')}>
         <DonutChart
           slices={[
-            { id: 'a', label: 'Yoga drop-in class', value: 1240, note: '82 payments' },
-            { id: 'b', label: 'Logo design', value: 830, note: '2 payments' },
-            { id: 'c', label: 'Cake order', value: 512, note: '8 payments' },
-            { id: 'other', label: '12 other items', value: 1460 },
+            { id: 'a', label: t('showcase.donut.yoga'), value: 1240, note: t('showcase.donut.payments', { count: 82 }) },
+            { id: 'b', label: t('showcase.donut.logo'), value: 830, note: t('showcase.donut.payments', { count: 2 }) },
+            { id: 'c', label: t('showcase.donut.cake'), value: 512, note: t('showcase.donut.payments', { count: 8 }) },
+            { id: 'other', label: t('showcase.donut.other'), value: 1460 },
           ]}
           otherId="other"
           formatValue={(value) => currency.format(value)}
-          centerLabel="November"
+          centerLabel={t('showcase.donut.center')}
           getHref={(slice) => (slice.id === 'other' ? undefined : `#/links?q=${encodeURIComponent(slice.label)}`)}
-          summary="Sample data: money by item. Hover a row to see it in the middle of the ring."
+          summary={t('showcase.donut.summary')}
         />
       </Section>
 
-      <Section title="Card">
+      <Section title={t('showcase.section.card')}>
         <Card
-          title="Latest payments"
-          subtitle="Money that just came in through your links"
+          title={t('showcase.card.title')}
+          subtitle={t('showcase.card.subtitle')}
           actions={
             <Button variant="ghost" color="primary" size="sm">
-              View all
+              {t('showcase.card.viewAll')}
             </Button>
           }
-          footer={<span>Footer: pagination or totals</span>}
+          footer={<span>{t('showcase.card.footer')}</span>}
         >
           <p>
-            Card content. Status pills inside cards use a dot: <Badge tone="success" hasDot>Paid</Badge> <Badge tone="error" hasDot>Failed</Badge>
+            {t('showcase.card.body')}{' '}
+            <Badge tone="success" hasDot>
+              {t('showcase.common.paid')}
+            </Badge>{' '}
+            <Badge tone="error" hasDot>
+              {t('showcase.common.failed')}
+            </Badge>
           </p>
         </Card>
       </Section>
 
-      <Section title="Line chart">
+      <Section title={t('showcase.section.line')}>
         <LineChart
-          summary="Money collected per day, sample data."
+          summary={t('showcase.line.summary')}
           labels={chartLabels}
           ticks={[
-            { index: 0, label: 'Nov 1' },
-            { index: 7, label: 'Nov 8' },
-            { index: 13, label: 'Nov 14' },
+            { index: 0, label: nov(1) },
+            { index: 7, label: nov(8) },
+            { index: 13, label: nov(14) },
           ]}
           series={[
-            { id: 'nov', label: 'November', values: chartValues, variant: 'primary' },
-            { id: 'oct', label: 'October, same days', values: chartCompare, variant: 'compare' },
+            { id: 'nov', label: t('showcase.line.november'), values: chartValues, variant: 'primary' },
+            { id: 'oct', label: t('showcase.line.october'), values: chartCompare, variant: 'compare' },
           ]}
           formatValue={(value) => currency.format(value)}
           formatTick={(value) => currencyWhole.format(value)}
           highlightIndex={9}
-          highlightNote="Nov 10 · 9 payments"
-          describe={() => 'Sample data'}
+          highlightNote={t('showcase.line.note', { date: nov(10), count: 9 })}
+          describe={() => t('showcase.line.describe')}
           height={220}
         />
       </Section>
 
-      <Section title="Setup checklist / Empty state">
+      <Section title={t('showcase.section.setup')}>
         <div className={styles.stack}>
           <SetupChecklist
-            title="Get ready to take payments"
+            title={t('showcase.setup.title')}
             steps={[
-              { id: '1', title: 'Create your first link', description: 'Takes under a minute.', isDone: true },
-              { id: '2', title: 'Add your payout account', description: 'So your money can reach you.', isDone: false, action: <Button size="sm">Add account</Button> },
-              { id: '3', title: 'Get your first payment', description: 'Send a link in any chat.', isDone: false },
+              { id: '1', title: t('showcase.setup.step1'), description: t('showcase.setup.step1Hint'), isDone: true },
+              { id: '2', title: t('showcase.setup.step2'), description: t('showcase.setup.step2Hint'), isDone: false, action: <Button size="sm">{t('showcase.setup.addAccount')}</Button> },
+              { id: '3', title: t('showcase.setup.step3'), description: t('showcase.setup.step3Hint'), isDone: false },
             ]}
           />
-          <EmptyState title="No links here yet" description="Links show up here as soon as you create them." action={<Button icon="plus">Create link</Button>} />
+          <EmptyState title={t('showcase.empty.title')} description={t('showcase.empty.body')} action={<Button icon="plus">{t('showcase.common.createLink')}</Button>} />
         </div>
       </Section>
 
-      <Section title="Menu / Dialog / Drawer / Toast">
+      <Section title={t('showcase.section.overlays')}>
         <div className={styles.row}>
           <Menu
             items={[
-              { id: 'copy', label: 'Copy link', icon: 'copy', onSelect: () => toast.show('Link copied', { tone: 'success' }) },
-              { id: 'pin', label: 'Pin to menu', icon: 'pin', onSelect: () => toast.show('Pinned') },
-              { id: 'off', label: 'Turn off link', icon: 'power', isDanger: true, onSelect: () => setIsDialogOpen(true) },
+              { id: 'copy', label: t('showcase.common.copyLink'), icon: 'copy', onSelect: () => toast.show(t('showcase.menu.copied'), { tone: 'success' }) },
+              { id: 'pin', label: t('showcase.menu.pin'), icon: 'pin', onSelect: () => toast.show(t('showcase.menu.pinned')) },
+              { id: 'off', label: t('showcase.menu.turnOff'), icon: 'power', isDanger: true, onSelect: () => setIsDialogOpen(true) },
             ]}
           />
           <Button variant="outlined" color="secondary" onClick={() => setIsDialogOpen(true)}>
-            Open dialog
+            {t('showcase.overlay.openDialog')}
           </Button>
           <Button variant="outlined" color="secondary" onClick={() => setIsDrawerOpen(true)}>
-            Open drawer
+            {t('showcase.overlay.openDrawer')}
           </Button>
-          <Button variant="outlined" color="secondary" onClick={() => toast.show('Reminder copied', { tone: 'success' })}>
-            Show toast
+          <Button variant="outlined" color="secondary" onClick={() => toast.show(t('showcase.overlay.reminderCopied'), { tone: 'success' })}>
+            {t('showcase.overlay.showToast')}
           </Button>
-          <Button variant="outlined" color="secondary" onClick={() => toast.show("Couldn't copy. Select the text and copy it yourself.", { tone: 'error' })}>
-            Error toast
+          <Button variant="outlined" color="secondary" onClick={() => toast.show(t('showcase.overlay.copyFailed'), { tone: 'error' })}>
+            {t('showcase.overlay.errorToast')}
           </Button>
         </div>
         <Dialog
           isOpen={isDialogOpen}
           onClose={() => setIsDialogOpen(false)}
-          title="Turn off this link?"
-          description="It stops taking payments. You can't turn it back on, but you can create a new link."
+          title={t('showcase.dialog.title')}
+          description={t('showcase.dialog.body')}
           actions={
             <>
               <Button variant="outlined" color="secondary" onClick={() => setIsDialogOpen(false)}>
-                Keep it on
+                {t('showcase.dialog.keep')}
               </Button>
-              <Button onClick={() => setIsDialogOpen(false)}>Turn off link</Button>
+              <Button onClick={() => setIsDialogOpen(false)}>{t('showcase.menu.turnOff')}</Button>
             </>
           }
         />
@@ -554,62 +580,62 @@ export function ComponentSheet() {
           isOpen={isDrawerOpen}
           onClose={() => setIsDrawerOpen(false)}
           title={currency.format(129)}
-          description="Mina R. · Nov 26, 2:12 PM"
+          description={t('showcase.drawer.description', { date: dateTime.format(new Date(2026, 10, 26, 14, 12)) })}
           footer={
             <Button variant="outlined" color="secondary" onClick={() => setIsDrawerOpen(false)}>
-              Open link
+              {t('showcase.drawer.openLink')}
             </Button>
           }
         >
           <Badge tone="success" icon="check">
-            Paid
+            {t('showcase.common.paid')}
           </Badge>
         </Drawer>
       </Section>
 
-      <Section title="Pagination">
+      <Section title={t('showcase.section.pagination')}>
         <div className={styles.stack}>
           <Pagination page={page} pageCount={12} onPageChange={setPage} />
           <Pagination variant="compact" page={compactPage} pageCount={12} onPageChange={setCompactPage} />
         </div>
       </Section>
 
-      <Section title="Side bar">
+      <Section title={t('showcase.section.sidebar')}>
         <div className={styles.sidebarDemo}>
           <Sidebar
             items={sidebarItems}
-            footerItems={[{ id: 'settings', label: 'Settings', icon: 'sliders' }]}
+            footerItems={[{ id: 'settings', label: t('showcase.sidebar.settings'), icon: 'sliders' }]}
             activeId={activeId}
             onSelect={setActiveId}
             brand={<strong>Paylo</strong>}
-            footer={<span>Seller account</span>}
+            footer={<span>{t('showcase.sidebar.account')}</span>}
           />
         </div>
       </Section>
 
-      <Section title="Table">
+      <Section title={t('showcase.section.table')}>
         <Table
-          caption="Payment links"
+          caption={t('showcase.common.paymentLinks')}
           columns={columns}
           rows={rows}
           getRowKey={(row) => row.id}
-          onRowClick={(row) => toast.show(`Open ${row.title}`)}
-          getRowLabel={(row) => `Open ${row.title}`}
+          onRowClick={(row) => toast.show(t('showcase.table.open', { title: row.title }))}
+          getRowLabel={(row) => t('showcase.table.open', { title: row.title })}
           hasRowNumbers
           toolbar={
             <>
               <Filter
-                title="Filter links"
+                title={t('showcase.table.filter')}
                 options={[
-                  { id: 'opened', label: 'Opened', count: '1', tone: 'warning' },
-                  { id: 'paid', label: 'Paid', count: '1', tone: 'success' },
-                  { id: 'expired', label: 'Expired', count: '2' },
+                  { id: 'opened', label: t('showcase.common.opened'), count: count.format(1), tone: 'warning' },
+                  { id: 'paid', label: t('showcase.common.paid'), count: count.format(1), tone: 'success' },
+                  { id: 'expired', label: t('showcase.common.expired'), count: count.format(2) },
                 ]}
                 value={filter}
                 onChange={setFilter}
               />
               <div className={styles.toolbarSearch}>
-                <SearchInput aria-label="Search links" placeholder="Search links" />
+                <SearchInput aria-label={t('showcase.search.links')} placeholder={t('showcase.search.links')} />
               </div>
             </>
           }
@@ -617,7 +643,7 @@ export function ComponentSheet() {
         />
       </Section>
 
-      <Section title="Icons">
+      <Section title={t('showcase.section.icons')}>
         <div className={styles.row}>
           {iconNames.map((name) => (
             <span key={name} className={styles.iconCell} title={name}>
