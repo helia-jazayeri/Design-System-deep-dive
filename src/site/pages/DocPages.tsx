@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { Icon } from '../../components';
 import { Markdown, headingsOf } from '../Markdown';
 import { componentDocs, guides } from '../docs';
 import { guideKey, useSiteT } from '../messages';
@@ -16,7 +17,10 @@ function DocBody({ source }: { source: string }) {
   const headings = useMemo(() => headingsOf(body), [body]);
   return (
     <>
-      <p className={styles.note}>{t('doc.englishOnly')}</p>
+      <p className={styles.notice}>
+        <Icon name="info" size={18} />
+        {t('doc.englishOnly')}
+      </p>
       <div className={styles.docLayout} dir="ltr" lang="en">
         <div className={styles.docBody}>
           <Markdown source={body} />

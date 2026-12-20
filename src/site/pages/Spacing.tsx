@@ -26,12 +26,20 @@ const valueOf = (name: string): string => allTokens.find((token) => token.name =
 /** `var(--Spacing-4)` written as the step it points at, so the semantic list reads as "Gap-LG = Spacing-4". */
 const stepOf = (name: string): string => valueOf(name).replace(/^var\(--(Spacing-[\d_]+)\)$/, '$1');
 
+/** The radius as a number of pixels (`10px`), whether the token holds a pixel value or points at another token. */
+const radiusLabel = (name: string): string => {
+  const raw = valueOf(name);
+  const pointed = /^var\((--[\w-]+)\)$/.exec(raw);
+  const value = pointed ? valueOf(pointed[1]) : raw;
+  return /^\d+px$/.test(value) && parseInt(value, 10) < 100 ? value : '';
+};
+
 export function Spacing() {
   const t = useSiteT();
   return (
     <Page title={t('spacing.title')} description={t('spacing.description')}>
       <PageSection title={t('spacing.scaleTitle')} note={t('spacing.scaleNote')}>
-        <div>
+        <div className={styles.spacingRows}>
           {SCALE.map((token) => (
             <div key={token} className={styles.spacingRow}>
               <span className={styles.tokenName}>{token}</span>
@@ -43,7 +51,7 @@ export function Spacing() {
       </PageSection>
 
       <PageSection title={t('spacing.gapsTitle')} note={t('spacing.gapsNote')}>
-        <div>
+        <div className={styles.spacingRows}>
           {SEMANTIC.map((token) => (
             <div key={token} className={styles.spacingRow}>
               <span className={styles.tokenName}>{token}</span>
@@ -59,7 +67,7 @@ export function Spacing() {
           {RADII.map((radius) => (
             <div key={radius.token} className={styles.cell}>
               <div className={styles.radiusSample} style={{ borderRadius: `var(${radius.token})` }}>
-                {stepOf(radius.token) || t('spacing.radiusPill')}
+                {radiusLabel(radius.token) || t('spacing.radiusPill')}
               </div>
               <span className={styles.tokenName}>{radius.token}</span>
               <span className={styles.caption}>{t(radius.use)}</span>

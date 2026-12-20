@@ -31,8 +31,8 @@ const NAV: NavGroup[] = [
   {
     title: 'nav.foundations',
     items: [
-      { path: '/colors', label: 'nav.colors', icon: 'dashboard' },
-      { path: '/typography', label: 'nav.typography', icon: 'documentDownload' },
+      { path: '/colors', label: 'nav.colors', icon: 'eye' },
+      { path: '/typography', label: 'nav.typography', icon: 'edit' },
       { path: '/spacing', label: 'nav.spacing', icon: 'sliders' },
       { path: '/icons', label: 'nav.icons', icon: 'search' },
       { path: '/brand', label: 'nav.brand', icon: 'badge24' },
@@ -42,10 +42,10 @@ const NAV: NavGroup[] = [
     title: 'nav.components',
     items: [
       { path: '/components', label: 'nav.live', icon: 'transfers' },
-      { path: '/docs/README', label: 'nav.docsIndex', icon: 'receipt' },
+      { path: '/docs/README', label: 'nav.docsIndex', icon: 'documentDownload' },
     ],
   },
-  { title: 'nav.guidelines', items: guides.map((guide) => ({ path: `/guide/${guide.slug}`, label: guideKey(guide.slug, 'title'), icon: 'help' as const })) },
+  { title: 'nav.guidelines', items: guides.map((guide) => ({ path: `/guide/${guide.slug}`, label: guideKey(guide.slug, 'title') })) },
 ];
 
 function renderPage(path: string) {
@@ -153,14 +153,18 @@ function SiteLayout() {
             ))}
           </div>
         ))}
-        <div className={styles.group}>
-          <p className={styles.groupTitle}>{t('nav.componentDocs')}</p>
+        <details className={styles.group} open={inDocs || undefined}>
+          <summary className={styles.groupSummary}>
+            <span>{t('nav.componentDocs')}</span>
+            <span className={styles.groupCount}>{componentNames.length}</span>
+            <Icon name="chevronDown" size={16} />
+          </summary>
           {componentNames.map((name) => (
             <a key={name} href={`#/docs/${name}`} className={styles.link} dir="ltr" data-plain aria-current={path === `/docs/${name}` ? 'page' : undefined}>
               {name}
             </a>
           ))}
-        </div>
+        </details>
       </nav>
       {isNavOpen ? <button type="button" className={styles.scrim} aria-label={t('site.closeMenu')} onClick={() => setIsNavOpen(false)} /> : null}
 
